@@ -77,7 +77,7 @@ El frontend debe enviar las peticiones con `credentials: "include"`.
 | Áreas | `GET /areas`, `POST /areas` |
 | Tutores y usuarios | `GET /usuarios?rol=tutor`, `GET /usuarios/{id}`, `POST/PUT/DELETE /usuarios` |
 | Sesiones | `GET /sesiones`, `GET /sesiones/{id}`, `POST/PUT/DELETE /sesiones` |
-| Inscripciones | `POST /sesiones/{id}/inscripciones`, `DELETE /sesiones/{id}/inscripciones/{estudiante_id}`, `GET /estudiantes/{id}/inscripciones` |
+| Inscripciones | `POST /sesiones/{id}/inscripciones`, `DELETE /sesiones/{id}/inscripciones/{estudiante_id}`, `GET /estudiantes/{id}/inscripciones`, `GET /inscripciones/exportar` |
 | Salones | `GET /salones`, `POST/PUT/DELETE /salones` |
 | Reportes | `GET /reportes/resumen`, `GET /reportes/areas`, `GET /reportes/ocupacion` |
 | Contacto | `POST /contacto` |
@@ -92,7 +92,7 @@ La estructura interna y la responsabilidad de cada capa están en
 ```
 
 Las pruebas usan una base SQLite en memoria y no modifican `gea.db`.
-Actualmente son **55 pruebas**. Incluyen `tests/test_algoritmos.py`, que cubre
+Actualmente son **57 pruebas**. Incluyen `tests/test_algoritmos.py`, que cubre
 el merge sort y el cruce de intervalos.
 
 ## Algoritmos implementados a mano

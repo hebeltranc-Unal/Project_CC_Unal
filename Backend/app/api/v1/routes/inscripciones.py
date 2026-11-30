@@ -1,8 +1,11 @@
 from fastapi import APIRouter, Depends, Query
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
+from starlette.background import BackgroundTask
 
 from app.api.deps import requiere_rol
 from app.controllers import inscripcion_controller
+from app.core.archivos import crear_txt_inscripciones
 from app.db.session import get_db
 from app.models.usuario import Usuario
 from app.schemas.comun import MensajeSalida
@@ -50,6 +53,21 @@ def por_estudiante(
     usuario: Usuario = Depends(requiere_rol("estudiante", "coordinador")),
 ):
     return inscripcion_controller.por_estudiante(db, estudiante_id, usuario)
+
+
+@router.get("/inscripciones/exportar", response_class=FileResponse)
+def exportar(
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(requiere_rol("coordinador")),
+):
+    filas = inscripcion_controller.listar(db, usuario)
+    ruta = crear_txt_inscripciones(filas)
+    return FileResponse(
+        ruta,
+        media_type="text/plain; charset=utf-8",
+        filename="inscripciones-gea.txt",
+        background=BackgroundTask(ruta.unlink),
+    )
 
 
 @router.get("/inscripciones", response_model=list[InscripcionSalida])

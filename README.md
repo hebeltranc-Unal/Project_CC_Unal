@@ -80,7 +80,7 @@ Gea/
 │   │   ├── services/          # reglas de negocio
 │   │   ├── controllers/       # coordinación entre rutas y servicios
 │   │   └── api/               # dependencias y rutas /api/v1
-│   ├── tests/                 # 55 pruebas automatizadas
+│   ├── tests/                 # 57 pruebas automatizadas
 │   ├── pytest.ini
 │   ├── requirements.txt
 │   ├── ESTRUCTURA_API_REST.md
@@ -248,7 +248,7 @@ se resume en la tabla siguiente.
 | Áreas | `GET /areas`, `POST /areas` |
 | Usuarios y tutores | `GET /usuarios?rol=tutor`, `GET /usuarios/{id}`, `POST/PUT/DELETE /usuarios` |
 | Sesiones | `GET /sesiones`, `GET /sesiones/{id}`, `POST/PUT/DELETE /sesiones` |
-| Inscripciones | `POST /sesiones/{id}/inscripciones`, `DELETE /sesiones/{id}/inscripciones/{estudiante_id}`, `GET /estudiantes/{id}/inscripciones` |
+| Inscripciones | `POST /sesiones/{id}/inscripciones`, `DELETE /sesiones/{id}/inscripciones/{estudiante_id}`, `GET /estudiantes/{id}/inscripciones`, `GET /inscripciones/exportar` |
 | Salones | `GET /salones`, `POST/PUT/DELETE /salones` |
 | Reportes | `GET /reportes/resumen`, `GET /reportes/areas`, `GET /reportes/ocupacion` |
 | Contacto | `POST /contacto` |
@@ -324,7 +324,7 @@ En Linux/macOS:
 .venv/bin/python -m pytest
 ```
 
-Resultado actual: **55 pruebas aprobadas**.
+Resultado actual: **57 pruebas aprobadas**.
 
 | Archivo | Qué cubre |
 |---|---|

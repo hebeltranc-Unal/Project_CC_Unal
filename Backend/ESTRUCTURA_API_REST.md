@@ -20,6 +20,7 @@ backend/
 │   │   ├── exceptions.py           # errores de negocio convertidos a HTTP
 │   │   ├── security.py             # Argon2id, tokens y hash de sesión
 │   │   ├── algoritmos.py           # merge sort y cruce de intervalos
+│   │   ├── archivos.py             # escritura manual del TXT de inscripciones
 │   │   └── validaciones.py         # correo, fechas, horas y normalización
 │   │
 │   ├── db/

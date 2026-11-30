@@ -141,6 +141,26 @@ def test_inscripciones_del_admin_incluyen_datos_del_estudiante(
     )
 
 
+def test_coordinador_descarga_inscripciones_en_txt(client, iniciar_sesion):
+    iniciar_sesion(*COORDINADOR)
+
+    respuesta = client.get("/api/v1/inscripciones/exportar")
+
+    assert respuesta.status_code == 200
+    assert respuesta.headers["content-type"].startswith("text/plain")
+    assert "attachment" in respuesta.headers["content-disposition"]
+    assert "INSCRIPCIONES GEA" in respuesta.text
+    assert "Estudiante:" in respuesta.text
+
+
+def test_estudiante_no_descarga_inscripciones(client, iniciar_sesion):
+    iniciar_sesion(*ESTUDIANTE)
+
+    respuesta = client.get("/api/v1/inscripciones/exportar")
+
+    assert respuesta.status_code == 403
+
+
 def test_no_se_reserva_una_sesion_pasada(
     client, iniciar_sesion, fabrica_sesiones
 ):

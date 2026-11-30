@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ChartColumn,
   ClipboardList,
+  Download,
   Image as ImageIcon,
   MapPin,
   Users,
@@ -14,10 +15,11 @@ import Escudo from "../componentes/Escudo";
 import FormularioSesion from "../componentes/FormularioSesion";
 import ModalEditarSesion from "../componentes/ModalEditarSesion";
 import ModalInscritos from "../componentes/ModalInscritos";
+import ModalSalon from "../componentes/ModalSalon";
 import ModalTutor from "../componentes/ModalTutor";
 import { Notificaciones, useNotificaciones } from "../componentes/Notificaciones";
 import { useAuth } from "../contextos/AuthContext";
-import { api } from "../servicios/api";
+import { api, API_URL } from "../servicios/api";
 import { formatearFechaHora } from "../utilidades/fechas";
 import { normalizar } from "../utilidades/texto";
 
@@ -87,6 +89,7 @@ export default function Admin() {
     abierto: false,
     tutor: null,
   });
+  const [modalSalonAbierto, setModalSalonAbierto] = useState(false);
   const [filaInscritos, setFilaInscritos] = useState(null);
   const [estudiantesInscritos, setEstudiantesInscritos] = useState([]);
 
@@ -235,6 +238,24 @@ export default function Admin() {
       mostrarNotificacion("Tutor eliminado");
     } catch (err) {
       mostrarNotificacion("No se pudo eliminar", err.message);
+    }
+  }
+
+  async function crearSalon(datos) {
+    await api.post("/salones", datos);
+    await cargarTodo();
+    setModalSalonAbierto(false);
+    mostrarNotificacion("Salón creado", datos.name);
+  }
+
+  async function eliminarSalon(salon) {
+    if (!window.confirm(`¿Eliminar el salón "${salon.name}"?`)) return;
+    try {
+      await api.delete(`/salones/${salon.id}`);
+      await cargarTodo();
+      mostrarNotificacion("Salón eliminado", salon.name);
+    } catch (err) {
+      mostrarNotificacion("No se pudo eliminar el salón", err.message);
     }
   }
 
@@ -599,6 +620,15 @@ export default function Admin() {
                             ))}
                           </select>
                         </label>
+
+                        <a
+                          className="admin-create-btn admin-create-btn-sm"
+                          href={`${API_URL}/inscripciones/exportar`}
+                          download="inscripciones-gea.txt"
+                        >
+                          <Download className="icon" aria-hidden="true" />{" "}
+                          Descargar TXT
+                        </a>
                       </div>
                     </div>
 
@@ -756,10 +786,21 @@ export default function Admin() {
                   hidden={tabActiva !== "rooms"}
                 >
                   <div className="admin-table-card">
-                    <h2>Salones</h2>
-                    <p className="table-hint">
-                      Desliza horizontalmente para ver todas las columnas.
-                    </p>
+                    <div className="admin-panel-head">
+                      <div>
+                        <h2>Salones</h2>
+                        <p className="table-hint">
+                          Desliza horizontalmente para ver todas las columnas.
+                        </p>
+                      </div>
+                      <button
+                        className="admin-create-btn admin-create-btn-sm"
+                        type="button"
+                        onClick={() => setModalSalonAbierto(true)}
+                      >
+                        Nuevo salón
+                      </button>
+                    </div>
 
                     <div
                       className="table-wrap"
@@ -773,12 +814,13 @@ export default function Admin() {
                             <th>Salón</th>
                             <th>Capacidad</th>
                             <th>Sesiones programadas</th>
+                            <th>Acciones</th>
                           </tr>
                         </thead>
                         <tbody>
                           {salones.length === 0 && (
                             <tr>
-                              <td colSpan="3" className="table-empty">
+                              <td colSpan="4" className="table-empty">
                                 Sin salones registrados.
                               </td>
                             </tr>
@@ -798,6 +840,15 @@ export default function Admin() {
                                 </td>
                                 <td>{salon.capacity}</td>
                                 <td>{programadas}</td>
+                                <td>
+                                  <button
+                                    className="admin-action admin-action-danger"
+                                    type="button"
+                                    onClick={() => eliminarSalon(salon)}
+                                  >
+                                    Eliminar
+                                  </button>
+                                </td>
                               </tr>
                             );
                           })}
@@ -965,6 +1016,12 @@ export default function Admin() {
         tutor={formularioTutor.tutor}
         alCerrar={() => setFormularioTutor({ abierto: false, tutor: null })}
         alGuardar={guardarTutor}
+      />
+
+      <ModalSalon
+        abierto={modalSalonAbierto}
+        alCerrar={() => setModalSalonAbierto(false)}
+        alGuardar={crearSalon}
       />
 
       {filaInscritos && (
