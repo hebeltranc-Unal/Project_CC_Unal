@@ -19,6 +19,15 @@ export default function Encabezado() {
   const { usuario, cargando, cerrarSesion } = useAuth();
   const navegar = useNavigate();
 
+  const enlacesVisibles =
+    usuario?.role === "estudiante"
+      ? [
+          ...enlaces.slice(0, 2),
+          { texto: "Mis sesiones", ruta: "/mis-reservas" },
+          ...enlaces.slice(2),
+        ]
+      : enlaces;
+
   async function salir() {
     await cerrarSesion();
     setMenuAbierto(false);
@@ -65,7 +74,7 @@ export default function Encabezado() {
           </Link>
 
           <nav className="main-nav" aria-label="Principal">
-            {enlaces.map((enlace) => (
+            {enlacesVisibles.map((enlace) => (
               <NavLink
                 key={enlace.ruta}
                 to={enlace.ruta}
@@ -84,11 +93,6 @@ export default function Encabezado() {
                   <span className="header-user">
                     Hola, <strong>{usuario.name.split(" ")[0]}</strong>
                   </span>
-                  {usuario.role === "estudiante" && (
-                    <Link className="nav-link" to="/mis-reservas">
-                      Mis sesiones
-                    </Link>
-                  )}
                   <button
                     className="btn btn-ghost btn-sm"
                     type="button"
@@ -132,7 +136,7 @@ export default function Encabezado() {
           />
 
           <nav className="drawer-nav" aria-label="Menú principal">
-            {enlaces.map((enlace) => (
+            {enlacesVisibles.map((enlace) => (
               <NavLink
                 key={enlace.ruta}
                 to={enlace.ruta}
@@ -148,15 +152,6 @@ export default function Encabezado() {
             {usuario ? (
               <>
                 <p className="header-user">Sesión: {usuario.name}</p>
-                {usuario.role === "estudiante" && (
-                  <Link
-                    className="btn btn-outline btn-block"
-                    to="/mis-reservas"
-                    onClick={() => setMenuAbierto(false)}
-                  >
-                    Mis sesiones
-                  </Link>
-                )}
                 <button
                   className="btn btn-outline btn-block"
                   type="button"
