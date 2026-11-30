@@ -225,7 +225,7 @@ inscripciones de ejemplo.
 | `/recursos` | Recursos de estudio | Público |
 | `/contacto` | Formulario de contacto | Público |
 | `/login` | Inicio de sesión | Público |
-| `/mis-reservas` | Agenda y reservas del estudiante | Estudiante |
+| `/mis-reservas` | Mis sesiones: agenda e inscripciones del estudiante | Estudiante |
 | `/tutor` | Panel del tutor | Tutor |
 | `/admin` | Panel administrativo | Coordinador |
 
@@ -344,6 +344,7 @@ npm run preview
   archivos y responsabilidades.
 - [`Frontend/README.md`](Frontend/README.md): páginas y estructura del frontend.
 - [`DEPLOY_RENDER.md`](DEPLOY_RENDER.md): despliegue en Render con PostgreSQL.
+- [`bd/README.md`](bd/README.md): scripts SQL de referencia para PostgreSQL.
 
 ---
 

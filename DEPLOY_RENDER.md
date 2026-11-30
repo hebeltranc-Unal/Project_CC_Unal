@@ -5,7 +5,7 @@ El proyecto queda con dos servicios y una base de datos:
 | Recurso | Tipo | URL esperada |
 |---|---|---|
 | `gea-api` | Web Service (Python) | `https://gea-api.onrender.com` |
-| `gea-frontend` | Static Site (React/Vite) | `https://gea-frontend.onrender.com` |
+| `gea-frontend` | Static Site (React/Vite) | `https://gea-frontend-kbye.onrender.com` |
 | `gea-db` | PostgreSQL | interna de Render |
 
 ## 1. Subir el proyecto
@@ -30,7 +30,7 @@ Si Render le cambia el nombre a algún servicio, actualiza estas dos partes:
 | Variable | Valor en Render |
 |---|---|
 | `GEA_DATABASE_URL` | la entrega Render desde `gea-db` |
-| `GEA_CORS_ORIGINS` | `https://gea-frontend.onrender.com,https://gea-api.onrender.com` |
+| `GEA_CORS_ORIGINS` | `https://gea-frontend-kbye.onrender.com,https://gea-api.onrender.com` |
 | `GEA_SECURE_COOKIES` | `true` |
 | `GEA_SESSION_SAMESITE` | `lax` |
 | `GEA_SEED_DEMO` | `true` solo para la demo |
@@ -45,7 +45,7 @@ de sesión.
 La solución simple es la regla de rewrite de `render.yaml`:
 
 ```text
-https://gea-frontend.onrender.com/api/v1/...  ->  https://gea-api.onrender.com/api/v1/...
+https://gea-frontend-kbye.onrender.com/api/v1/...  ->  https://gea-api.onrender.com/api/v1/...
 ```
 
 El navegador solo habla con el dominio del frontend y la cookie funciona como
@@ -89,7 +89,20 @@ público, cambia esas contraseñas desde el panel de coordinación.
   - `/api/*` -> `https://gea-api.onrender.com/api/*`
   - `/*` -> `/index.html`
 
-## 6. Notas del plan gratuito
+## 6. Si sale `403 Origen no permitido`
+
+El backend solo acepta peticiones de escritura desde los orígenes de
+`GEA_CORS_ORIGINS`. Si Render le puso un sufijo a la URL del frontend, hay que
+usar esa URL exacta. En este proyecto quedó:
+
+```text
+GEA_CORS_ORIGINS=https://gea-frontend-kbye.onrender.com,https://gea-api.onrender.com
+```
+
+Si cambia la URL, actualiza esa variable en **gea-api > Environment** y guarda
+para que Render vuelva a desplegar.
+
+## 7. Notas del plan gratuito
 
 - El Web Service gratuito se suspende tras un tiempo sin uso; la primera
   petición puede tardar en responder.
@@ -98,7 +111,7 @@ público, cambia esas contraseñas desde el panel de coordinación.
   que dure más.
 - El frontend estático no se suspende.
 
-## 7. Probar sin cambiar el entorno local
+## 8. Probar sin cambiar el entorno local
 
 El proyecto sigue funcionando con SQLite localmente. No necesitas PostgreSQL
 para desarrollar ni para ejecutar las pruebas:

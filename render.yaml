@@ -21,7 +21,7 @@ services:
           name: gea-db
           property: connectionString
       - key: GEA_CORS_ORIGINS
-        value: https://gea-frontend.onrender.com,https://gea-api.onrender.com
+        value: https://gea-frontend-kbye.onrender.com,https://gea-api.onrender.com
       - key: GEA_SECURE_COOKIES
         value: "true"
       - key: GEA_SESSION_SAMESITE

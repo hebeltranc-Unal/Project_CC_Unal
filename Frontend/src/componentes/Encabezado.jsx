@@ -84,6 +84,11 @@ export default function Encabezado() {
                   <span className="header-user">
                     Hola, <strong>{usuario.name.split(" ")[0]}</strong>
                   </span>
+                  {usuario.role === "estudiante" && (
+                    <Link className="nav-link" to="/mis-reservas">
+                      Mis sesiones
+                    </Link>
+                  )}
                   <button
                     className="btn btn-ghost btn-sm"
                     type="button"
@@ -143,6 +148,15 @@ export default function Encabezado() {
             {usuario ? (
               <>
                 <p className="header-user">Sesión: {usuario.name}</p>
+                {usuario.role === "estudiante" && (
+                  <Link
+                    className="btn btn-outline btn-block"
+                    to="/mis-reservas"
+                    onClick={() => setMenuAbierto(false)}
+                  >
+                    Mis sesiones
+                  </Link>
+                )}
                 <button
                   className="btn btn-outline btn-block"
                   type="button"

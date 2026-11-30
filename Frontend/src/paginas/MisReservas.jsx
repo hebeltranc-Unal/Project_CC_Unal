@@ -91,7 +91,7 @@ export default function MisReservas() {
     <div className="page-soft">
       <div className="container page-pad">
         <p className="eyebrow">Mi cuenta</p>
-        <h1 className="page-title">Mis reservas</h1>
+        <h1 className="page-title">Mis sesiones</h1>
         <p className="page-lead">
           Consulta las sesiones a las que te has inscrito y gestiona tus cupos desde un
           solo lugar.
@@ -119,7 +119,7 @@ export default function MisReservas() {
                 <dd>{usuario.program || "Programa no registrado"}</dd>
               </div>
               <div>
-                <dt>Reservas activas</dt>
+                <dt>Sesiones inscritas</dt>
                 <dd>{reservas.length}</dd>
               </div>
             </dl>
@@ -136,7 +136,7 @@ export default function MisReservas() {
             <TituloSeccion
               enLinea
               etiqueta="Agenda personal"
-              titulo="Sesiones reservadas"
+              titulo="Sesiones inscritas"
               idTitulo="reservations-title"
               accion={<span className="tag tag-primary">{estado}</span>}
             />
@@ -162,8 +162,8 @@ export default function MisReservas() {
                     <span className="resource-icon" aria-hidden="true">
                       <CalendarCheck className="icon" />
                     </span>
-                    <h3>Aún no tienes reservas</h3>
-                    <p>Explora la oferta y reserva una sesión con un par tutor.</p>
+                    <h3>Aún no tienes sesiones</h3>
+                    <p>Explora la oferta e inscríbete en una sesión con un par tutor.</p>
                     <Link className="btn btn-primary btn-pill" to="/sesiones">
                       Ver sesiones
                     </Link>

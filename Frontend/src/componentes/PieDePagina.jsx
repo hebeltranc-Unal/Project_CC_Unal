@@ -35,7 +35,7 @@ export default function PieDePagina() {
               <Link to="/contacto">Contacto</Link>
             </li>
             <li>
-              <Link to="/mis-reservas">Mis reservas</Link>
+              <Link to="/mis-reservas">Mis sesiones</Link>
             </li>
             <li>
               <Link to="/tutor">Panel del tutor</Link>
