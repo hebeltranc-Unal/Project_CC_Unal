@@ -10,6 +10,7 @@ from app.core.exceptions import Conflicto, ErrorAplicacion, NoEncontrado, Prohib
 from app.core.security import ahora_utc
 from app.core.validaciones import a_utc_naive, hora_bogota, normalizar
 from app.models.inscripcion import Inscripcion
+from app.models.salon import Salon
 from app.models.sesion import Sesion
 from app.models.usuario import Usuario
 from app.schemas.sesion import SesionActualizar, SesionEntrada
@@ -25,10 +26,13 @@ def _opciones():
     )
 
 
-def _cargar(db: Session, sesion_id: str) -> Sesion:
-    sesion = db.scalar(
-        select(Sesion).where(Sesion.id == sesion_id).options(*_opciones())
-    )
+def _cargar(
+    db: Session, sesion_id: str, bloquear: bool = False
+) -> Sesion:
+    consulta = select(Sesion).where(Sesion.id == sesion_id).options(*_opciones())
+    if bloquear:
+        consulta = consulta.with_for_update()
+    sesion = db.scalar(consulta)
     if not sesion:
         raise NoEncontrado("Sesión no encontrada")
     return sesion
@@ -155,6 +159,19 @@ def _resolver_dependencias(
     return area, tutor, salon, salon.nombre
 
 
+def _bloquear_recursos(
+    db: Session, tutor_id: str, salon_id: str | None
+) -> None:
+    """Serializa la creación de sesiones del mismo tutor o salón."""
+    db.scalar(
+        select(Usuario).where(Usuario.id == tutor_id).with_for_update()
+    )
+    if salon_id:
+        db.scalar(
+            select(Salon).where(Salon.id == salon_id).with_for_update()
+        )
+
+
 def _buscar_conflicto(
     db: Session,
     fecha: datetime,
@@ -205,6 +222,7 @@ def crear(db: Session, datos: SesionEntrada, usuario: Usuario) -> Sesion:
         datos.roomId,
         datos.capacity,
     )
+    _bloquear_recursos(db, tutor.id, salon.id if salon else None)
     _buscar_conflicto(
         db,
         fecha,
@@ -240,7 +258,7 @@ def actualizar(
     datos: SesionActualizar,
     usuario: Usuario,
 ) -> Sesion:
-    sesion = _cargar(db, sesion_id)
+    sesion = _cargar(db, sesion_id, bloquear=True)
     if usuario.rol == "tutor" and sesion.tutor_id != usuario.id:
         raise Prohibido("Solo puedes editar tus propias sesiones")
 
@@ -290,6 +308,7 @@ def actualizar(
         room_id,
         capacidad,
     )
+    _bloquear_recursos(db, tutor.id, salon.id if salon else None)
     _buscar_conflicto(
         db,
         fecha,
@@ -318,7 +337,7 @@ def actualizar(
 
 
 def eliminar(db: Session, sesion_id: str, usuario: Usuario) -> None:
-    sesion = _cargar(db, sesion_id)
+    sesion = _cargar(db, sesion_id, bloquear=True)
     if usuario.rol == "tutor" and sesion.tutor_id != usuario.id:
         raise Prohibido("Solo puedes eliminar tus propias sesiones")
     db.delete(sesion)

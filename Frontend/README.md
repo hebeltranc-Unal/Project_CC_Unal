@@ -54,6 +54,7 @@ La sesión se guarda en una cookie `HttpOnly`. El frontend no guarda tokens en `
 - `/recursos` Recursos de estudio
 - `/contacto` Contacto
 - `/login` Inicio de sesión
+- `/registro` Registro de estudiantes
 - `/mis-reservas` Vista del estudiante, protegida
 - `/tutor` Panel del tutor, protegido
 - `/admin` Panel administrativo, protegido para coordinadores
@@ -64,7 +65,7 @@ La sesión se guarda en una cookie `HttpOnly`. El frontend no guarda tokens en `
 src/
 ├── componentes/       componentes reutilizables y de layout
 ├── contextos/         AuthContext para la sesión
-├── datos/             catálogos estáticos (áreas y portadas)
+├── datos/             portadas estáticas
 ├── estilos/
 │   ├── base.css
 │   ├── componentes/

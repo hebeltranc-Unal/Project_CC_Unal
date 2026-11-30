@@ -19,6 +19,7 @@ juntas:
 
 ### ¿Qué permite hacer?
 
+- Registrarse como estudiante con el correo institucional.
 - Consultar el catálogo público de sesiones, tutores, áreas y salones.
 - Filtrar sesiones por área, modalidad, franja horaria, tutor, texto libre y tipo.
 - Reservar y cancelar cupos con el correo institucional.
@@ -33,7 +34,7 @@ juntas:
 
 | Rol | Alcance |
 |---|---|
-| Público | Ver sesiones, tutores, áreas y salones; enviar contacto |
+| Público | Ver sesiones, tutores, áreas y salones; registrarse como estudiante; enviar contacto |
 | Estudiante | Reservar, cancelar sus reservas y consultar su agenda |
 | Tutor | Ver y administrar sus propias sesiones e inscritos |
 | Coordinador | Administrar todo el sistema y consultar reportes |
@@ -79,7 +80,7 @@ Gea/
 │   │   ├── services/          # reglas de negocio
 │   │   ├── controllers/       # coordinación entre rutas y servicios
 │   │   └── api/               # dependencias y rutas /api/v1
-│   ├── tests/                 # 51 pruebas automatizadas
+│   ├── tests/                 # 55 pruebas automatizadas
 │   ├── pytest.ini
 │   ├── requirements.txt
 │   ├── ESTRUCTURA_API_REST.md
@@ -201,6 +202,9 @@ Cuentas adicionales del `seed`:
 La base de datos también incluye áreas, salones, 8 sesiones y más de 100
 inscripciones de ejemplo.
 
+Además, cualquier persona con correo `@unal.edu.co` puede crear su cuenta de
+estudiante desde `/registro`; el coordinador solo crea cuentas de tutor.
+
 ---
 
 ## 7. Datos de demostración
@@ -225,6 +229,7 @@ inscripciones de ejemplo.
 | `/recursos` | Recursos de estudio | Público |
 | `/contacto` | Formulario de contacto | Público |
 | `/login` | Inicio de sesión | Público |
+| `/registro` | Registro de estudiantes con correo `@unal.edu.co` | Público |
 | `/mis-reservas` | Mis sesiones: agenda e inscripciones del estudiante | Estudiante |
 | `/tutor` | Panel del tutor | Tutor |
 | `/admin` | Panel administrativo | Coordinador |
@@ -239,7 +244,7 @@ se resume en la tabla siguiente.
 
 | Recurso | Rutas principales |
 |---|---|
-| Autenticación | `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` |
+| Autenticación | `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` |
 | Áreas | `GET /areas`, `POST /areas` |
 | Usuarios y tutores | `GET /usuarios?rol=tutor`, `GET /usuarios/{id}`, `POST/PUT/DELETE /usuarios` |
 | Sesiones | `GET /sesiones`, `GET /sesiones/{id}`, `POST/PUT/DELETE /sesiones` |
@@ -263,6 +268,9 @@ se resume en la tabla siguiente.
 | `orden` | `date`, `seats`, `title`, `area` | Ordena el resultado |
 | `kind` | `sesion`, `reunion`, `all` | Tipo de registro |
 
+La vista pública envía estos parámetros a la API; ya no filtra ni ordena en el
+navegador. De esa forma el orden y la búsqueda pasan por el backend.
+
 ### Algoritmos implementados a mano
 
 El backend conserva en `Backend/app/core/algoritmos.py` los algoritmos que el
@@ -277,6 +285,10 @@ curso exige implementar sin funciones de ordenamiento de la biblioteca:
 `title` y `area`. Los filtros y la búsqueda siguen siendo recorridos lineales
 hechos a mano en `sesion_service.listar`; `area_service.obtener_por_nombre`
 también recorre las áreas linealmente.
+
+Para evitar condiciones de carrera, las inscripciones bloquean al estudiante y
+a la sesión con `SELECT ... FOR UPDATE`; al crear o editar sesiones se bloquean
+el tutor y el salón mientras se revisan los cruces de horario.
 
 ---
 
@@ -312,7 +324,7 @@ En Linux/macOS:
 .venv/bin/python -m pytest
 ```
 
-Resultado actual: **51 pruebas aprobadas**.
+Resultado actual: **55 pruebas aprobadas**.
 
 | Archivo | Qué cubre |
 |---|---|
@@ -374,5 +386,4 @@ El sistema cumple el alcance actual. Para una siguiente fase:
 - Usar migraciones con Alembic en lugar de `create_all`.
 - Paginar listados grandes.
 - Permitir subida de imágenes en lugar de URLs.
-- Usar los filtros de la API directamente desde el frontend.
 - Configurar integración continua para ejecutar `pytest` y `npm run build`.

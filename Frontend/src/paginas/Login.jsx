@@ -88,7 +88,11 @@ export default function Login() {
         </form>
 
         <p className="login-note">
-          ¿No tienes cuenta? <Link to="/">Volver al inicio</Link>
+          ¿No tienes cuenta?{" "}
+          <Link to="/registro">Regístrate como estudiante</Link>
+        </p>
+        <p className="login-note">
+          <Link to="/">Volver al inicio</Link>
         </p>
       </div>
     </div>

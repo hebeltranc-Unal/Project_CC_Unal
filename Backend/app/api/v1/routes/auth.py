@@ -6,11 +6,16 @@ from app.controllers import auth_controller
 from app.core.config import settings
 from app.db.session import get_db
 from app.models.usuario import Usuario
-from app.schemas.auth import LoginEntrada, UsuarioSalida
+from app.schemas.auth import LoginEntrada, RegistroEntrada, UsuarioSalida
 from app.schemas.comun import MensajeSalida
 from app.services.serializadores import serializar_usuario
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
+
+
+@router.post("/register", response_model=UsuarioSalida, status_code=201)
+def register(datos: RegistroEntrada, db: Session = Depends(get_db)):
+    return auth_controller.registrar(db, datos)
 
 
 @router.post("/login", response_model=UsuarioSalida)

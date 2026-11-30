@@ -60,7 +60,9 @@ GEA_SEED_DEMO=true
 ## Autenticación
 
 La API usa sesiones del lado del servidor con cookie `HttpOnly`.
+El registro público solo crea estudiantes con correo `@unal.edu.co`.
 
+- `POST /api/v1/auth/register`
 - `POST /api/v1/auth/login`
 - `GET /api/v1/auth/me`
 - `POST /api/v1/auth/logout`
@@ -71,7 +73,7 @@ El frontend debe enviar las peticiones con `credentials: "include"`.
 
 | Recurso | Rutas |
 |---|---|
-| Autenticación | `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` |
+| Autenticación | `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` |
 | Áreas | `GET /areas`, `POST /areas` |
 | Tutores y usuarios | `GET /usuarios?rol=tutor`, `GET /usuarios/{id}`, `POST/PUT/DELETE /usuarios` |
 | Sesiones | `GET /sesiones`, `GET /sesiones/{id}`, `POST/PUT/DELETE /sesiones` |
@@ -90,7 +92,7 @@ La estructura interna y la responsabilidad de cada capa están en
 ```
 
 Las pruebas usan una base SQLite en memoria y no modifican `gea.db`.
-Actualmente son **51 pruebas**. Incluyen `tests/test_algoritmos.py`, que cubre
+Actualmente son **55 pruebas**. Incluyen `tests/test_algoritmos.py`, que cubre
 el merge sort y el cruce de intervalos.
 
 ## Algoritmos implementados a mano

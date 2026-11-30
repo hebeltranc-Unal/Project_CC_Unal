@@ -1,10 +1,15 @@
 import { useState } from "react";
-import { areas } from "../datos/datos";
 import { fechaParaInput, horaParaInput } from "../utilidades/fechas";
 import BotonCerrar from "./BotonCerrar";
 import Modal from "./Modal";
 
-export default function ModalEditarSesion({ fila, tutores, alCerrar, alGuardar }) {
+export default function ModalEditarSesion({
+  fila,
+  tutores,
+  areas = [],
+  alCerrar,
+  alGuardar,
+}) {
   const [datos, setDatos] = useState({
     titulo: fila.title,
     asignatura: fila.subject,
@@ -19,8 +24,9 @@ export default function ModalEditarSesion({ fila, tutores, alCerrar, alGuardar }
     descripcion: fila.description || "",
   });
   const [error, setError] = useState("");
+  const [guardando, setGuardando] = useState(false);
 
-  const areasDisponibles = [...new Set([...areas, datos.area])];
+  const areasDisponibles = [...new Set([...areas, datos.area].filter(Boolean))];
 
   function cambiar(evento) {
     const { name, value } = evento.target;
@@ -28,7 +34,7 @@ export default function ModalEditarSesion({ fila, tutores, alCerrar, alGuardar }
     setError("");
   }
 
-  function enviar(evento) {
+  async function enviar(evento) {
     evento.preventDefault();
     setError("");
 
@@ -58,18 +64,23 @@ export default function ModalEditarSesion({ fila, tutores, alCerrar, alGuardar }
       return;
     }
 
-    alGuardar({
-      title: datos.titulo.trim(),
-      subject: datos.asignatura.trim(),
-      area: datos.area,
-      tutorId: datos.tutorId,
-      modality: datos.modalidad,
-      location: datos.ubicacion.trim(),
-      date: inicio.toISOString(),
-      durationMin: Number(datos.duracion) || 90,
-      capacity: capacidad,
-      description: datos.descripcion.trim(),
-    });
+    setGuardando(true);
+    try {
+      await alGuardar({
+        title: datos.titulo.trim(),
+        subject: datos.asignatura.trim(),
+        area: datos.area,
+        tutorId: datos.tutorId,
+        modality: datos.modalidad,
+        location: datos.ubicacion.trim(),
+        date: inicio.toISOString(),
+        durationMin: Number(datos.duracion) || 90,
+        capacity: capacidad,
+        description: datos.descripcion.trim(),
+      });
+    } finally {
+      setGuardando(false);
+    }
   }
 
   return (
@@ -233,8 +244,12 @@ export default function ModalEditarSesion({ fila, tutores, alCerrar, alGuardar }
               </p>
             )}
 
-            <button className="btn btn-primary btn-block" type="submit">
-              Guardar cambios
+            <button
+              className="btn btn-primary btn-block"
+              type="submit"
+              disabled={guardando}
+            >
+              {guardando ? "Guardando…" : "Guardar cambios"}
             </button>
           </form>
         </div>

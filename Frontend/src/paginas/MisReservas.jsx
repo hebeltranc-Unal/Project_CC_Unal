@@ -11,7 +11,7 @@ import {
   formatearMesCorto,
 } from "../utilidades/fechas";
 
-function TarjetaReserva({ sesion, programa, alCancelar }) {
+function TarjetaReserva({ sesion, programa, alCancelar, cancelando }) {
   return (
     <article className="reservation-card">
       <div className="reservation-date" aria-hidden="true">
@@ -41,8 +41,13 @@ function TarjetaReserva({ sesion, programa, alCancelar }) {
         <Link className="btn btn-outline btn-sm" to={`/sesiones/${sesion.id}`}>
           Ver sesión
         </Link>
-        <button className="btn btn-ghost btn-sm" type="button" onClick={alCancelar}>
-          Cancelar
+        <button
+          className="btn btn-ghost btn-sm"
+          type="button"
+          onClick={alCancelar}
+          disabled={cancelando}
+        >
+          {cancelando ? "Cancelando…" : "Cancelar"}
         </button>
       </div>
     </article>
@@ -55,6 +60,7 @@ export default function MisReservas() {
   const [reservas, setReservas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  const [cancelandoId, setCancelandoId] = useState(null);
 
   useEffect(() => {
     if (!usuario) return;
@@ -74,6 +80,7 @@ export default function MisReservas() {
   const estado = reservas.length === 1 ? "1 activa" : `${reservas.length} activas`;
 
   async function cancelarReserva(sesionId) {
+    setCancelandoId(sesionId);
     try {
       await api.delete(
         `/sesiones/${sesionId}/inscripciones/${usuario.id}`
@@ -84,6 +91,8 @@ export default function MisReservas() {
       mostrarNotificacion("Reserva cancelada");
     } catch (err) {
       mostrarNotificacion("No se pudo cancelar", err.message);
+    } finally {
+      setCancelandoId(null);
     }
   }
 
@@ -153,6 +162,7 @@ export default function MisReservas() {
                       sesion={sesion}
                       programa={usuario.program || "Programa no registrado"}
                       alCancelar={() => cancelarReserva(sesion.id)}
+                      cancelando={cancelandoId === sesion.id}
                     />
                   ))}
                 </div>

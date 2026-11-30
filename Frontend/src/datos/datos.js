@@ -5,4 +5,3 @@ export const portadas = [
   { id: "comunicacion", label: "Comunicación", src: "/img/expresa.jpg" },
 ];
 
-export const areas = ["Matemáticas", "Ciencias", "Ingeniería", "Humanidades"];

@@ -41,7 +41,7 @@ backend/
 │   │
 │   ├── schemas/
 │   │   ├── __init__.py
-│   │   ├── auth.py                 # login y usuario de sesión
+│   │   ├── auth.py                 # registro, login y usuario de sesión
 │   │   ├── area.py
 │   │   ├── usuario.py
 │   │   ├── salon.py
@@ -53,7 +53,7 @@ backend/
 │   │
 │   ├── services/
 │   │   ├── __init__.py
-│   │   ├── auth_service.py         # login, logout y validación de sesión
+│   │   ├── auth_service.py         # registro, login, logout y validación de sesión
 │   │   ├── area_service.py
 │   │   ├── usuario_service.py
 │   │   ├── salon_service.py
@@ -82,7 +82,7 @@ backend/
 │           ├── router.py           # APIRouter que agrupa los routers
 │           └── routes/
 │               ├── __init__.py
-│               ├── auth.py         # login, me y logout
+│               ├── auth.py         # registro, login, me y logout
 │               ├── areas.py
 │               ├── usuarios.py
 │               ├── salones.py

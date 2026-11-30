@@ -19,14 +19,18 @@ export default function Encabezado() {
   const { usuario, cargando, cerrarSesion } = useAuth();
   const navegar = useNavigate();
 
-  const enlacesVisibles =
+  const enlacePersonal =
     usuario?.role === "estudiante"
-      ? [
-          ...enlaces.slice(0, 2),
-          { texto: "Mis sesiones", ruta: "/mis-reservas" },
-          ...enlaces.slice(2),
-        ]
-      : enlaces;
+      ? { texto: "Mis sesiones", ruta: "/mis-reservas" }
+      : usuario?.role === "tutor"
+        ? { texto: "Panel", ruta: "/tutor" }
+        : usuario?.role === "coordinador"
+          ? { texto: "Panel", ruta: "/admin" }
+          : null;
+
+  const enlacesVisibles = enlacePersonal
+    ? [...enlaces.slice(0, 2), enlacePersonal, ...enlaces.slice(2)]
+    : enlaces;
 
   async function salir() {
     await cerrarSesion();

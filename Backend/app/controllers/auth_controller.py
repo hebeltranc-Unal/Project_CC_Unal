@@ -1,9 +1,14 @@
 from fastapi import Request
 from sqlalchemy.orm import Session
 
-from app.schemas.auth import LoginEntrada
+from app.schemas.auth import LoginEntrada, RegistroEntrada
 from app.services import auth_service
 from app.services.serializadores import serializar_usuario
+
+
+def registrar(db: Session, datos: RegistroEntrada) -> dict:
+    usuario = auth_service.registrar_estudiante(db, datos)
+    return serializar_usuario(usuario)
 
 
 def login(db: Session, datos: LoginEntrada, request: Request) -> tuple[dict, str]:

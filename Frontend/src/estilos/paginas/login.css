@@ -30,6 +30,13 @@
   text-align: center;
 }
 
+.field-hint {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
 .login-note a {
   color: var(--primary);
 }

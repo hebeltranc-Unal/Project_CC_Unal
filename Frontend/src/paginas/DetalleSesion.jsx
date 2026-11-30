@@ -21,6 +21,7 @@ export default function DetalleSesion() {
   const [error, setError] = useState("");
   const [reservaAbierta, setReservaAbierta] = useState(false);
   const [guardando, setGuardando] = useState(false);
+  const [cancelando, setCancelando] = useState(false);
   const [errorReserva, setErrorReserva] = useState("");
 
   useEffect(() => {
@@ -98,6 +99,7 @@ export default function DetalleSesion() {
   }
 
   async function cancelarReserva() {
+    setCancelando(true);
     try {
       await api.delete(
         `/sesiones/${sesion.id}/inscripciones/${usuario.id}`
@@ -110,6 +112,8 @@ export default function DetalleSesion() {
       mostrarNotificacion("Reserva cancelada");
     } catch (err) {
       mostrarNotificacion("No se pudo cancelar", err.message);
+    } finally {
+      setCancelando(false);
     }
   }
 
@@ -208,8 +212,9 @@ export default function DetalleSesion() {
                   className="btn btn-outline btn-block"
                   type="button"
                   onClick={cancelarReserva}
+                  disabled={cancelando}
                 >
-                  Cancelar reserva
+                  {cancelando ? "Cancelando…" : "Cancelar reserva"}
                 </button>
               </div>
             )}

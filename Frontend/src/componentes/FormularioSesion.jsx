@@ -8,7 +8,8 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { areas, portadas } from "../datos/datos";
+import { portadas } from "../datos/datos";
+import { api } from "../servicios/api";
 import { fechaHoyBogota, formatearHora } from "../utilidades/fechas";
 
 const ESTADO_INICIAL = {
@@ -48,6 +49,7 @@ export default function FormularioSesion({
   const [enviando, setEnviando] = useState(false);
   const [imagenValida, setImagenValida] = useState(false);
   const [horaFin, setHoraFin] = useState("—");
+  const [areasDisponibles, setAreasDisponibles] = useState([]);
 
   const hoy = fechaHoyBogota();
   const imagen = imagenSegura(formulario.imagen);
@@ -60,6 +62,21 @@ export default function FormularioSesion({
   useEffect(() => {
     setImagenValida(false);
   }, [imagen]);
+
+  useEffect(() => {
+    api
+      .get("/areas")
+      .then((lista) => {
+        const nombres = lista.map((item) => item.name);
+        setAreasDisponibles(nombres);
+        setFormulario((actual) =>
+          nombres.includes(actual.area)
+            ? actual
+            : { ...actual, area: nombres[0] || "" }
+        );
+      })
+      .catch(() => setAreasDisponibles([]));
+  }, []);
 
   useEffect(() => {
     if (!formulario.fecha || !formulario.hora) {
@@ -440,7 +457,7 @@ export default function FormularioSesion({
               Área
             </label>
             <select id="meeting-area" name="area" value={formulario.area} onChange={cambiar}>
-              {areas.map((area) => (
+              {areasDisponibles.map((area) => (
                 <option value={area} key={area}>
                   {area}
                 </option>

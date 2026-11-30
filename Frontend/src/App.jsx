@@ -10,6 +10,7 @@ import Login from "./paginas/Login";
 import MisReservas from "./paginas/MisReservas";
 import PanelTutor from "./paginas/PanelTutor";
 import Recursos from "./paginas/Recursos";
+import Registro from "./paginas/Registro";
 import Sesiones from "./paginas/Sesiones";
 import Tutores from "./paginas/Tutores";
 
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="tutores" element={<Tutores />} />
           <Route path="contacto" element={<Contacto />} />
           <Route path="login" element={<Login />} />
+          <Route path="registro" element={<Registro />} />
           <Route
             path="mis-reservas"
             element={

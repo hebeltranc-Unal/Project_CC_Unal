@@ -1,17 +1,8 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import TarjetaSesion from "../componentes/TarjetaSesion";
-import { areas } from "../datos/datos";
 import { api } from "../servicios/api";
-import { formatearDia, horaBogota } from "../utilidades/fechas";
-import { normalizar } from "../utilidades/texto";
-
-function franjaDeSesion(sesion) {
-  const hora = horaBogota(sesion.date);
-  if (hora < 12) return "morning";
-  if (hora < 18) return "afternoon";
-  return "evening";
-}
+import { formatearDia } from "../utilidades/fechas";
 
 export default function Sesiones() {
   const [busqueda, setBusqueda] = useState("");
@@ -22,47 +13,58 @@ export default function Sesiones() {
   const [orden, setOrden] = useState("date");
   const [sesiones, setSesiones] = useState([]);
   const [tutores, setTutores] = useState([]);
+  const [areasDisponibles, setAreasDisponibles] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    Promise.all([api.get("/sesiones?kind=sesion"), api.get("/usuarios?rol=tutor")])
-      .then(([listaSesiones, listaTutores]) => {
-        setSesiones(listaSesiones);
+    Promise.all([api.get("/usuarios?rol=tutor"), api.get("/areas")])
+      .then(([listaTutores, listaAreas]) => {
         setTutores(listaTutores);
+        setAreasDisponibles(listaAreas.map((item) => item.name));
       })
-      .catch((err) => setError(err.message))
-      .finally(() => setCargando(false));
+      .catch((err) => setError(err.message));
   }, []);
 
-  const textoBuscado = normalizar(busqueda);
+  useEffect(() => {
+    let activo = true;
 
-  const sesionesFiltradas = sesiones.filter((sesion) => {
-    const texto = normalizar(
-      `${sesion.title} ${sesion.subject} ${sesion.tutorName || ""}`
-    );
+    // Espera un momento antes de consultar para no pedir en cada tecla.
+    const temporizador = setTimeout(() => {
+      setCargando(true);
+      setError("");
 
-    return (
-      (!area || sesion.area === area) &&
-      (!modalidad || sesion.modality === modalidad) &&
-      (!franja || franjaDeSesion(sesion) === franja) &&
-      (!tutorId || sesion.tutorId === tutorId) &&
-      (!textoBuscado || texto.includes(textoBuscado))
-    );
-  });
+      const parametros = new URLSearchParams({
+        kind: "sesion",
+        orden,
+      });
+      if (area) parametros.set("area", area);
+      if (modalidad) parametros.set("modalidad", modalidad);
+      if (franja) parametros.set("franja", franja);
+      if (tutorId) parametros.set("tutor_id", tutorId);
+      if (busqueda.trim()) parametros.set("busqueda", busqueda.trim());
 
-  const sesionesOrdenadas = [...sesionesFiltradas].sort((a, b) => {
-    if (orden === "seats") {
-      const disponiblesA = a.capacity - a.booked;
-      const disponiblesB = b.capacity - b.booked;
-      return disponiblesB - disponiblesA || new Date(a.date) - new Date(b.date);
-    }
+      api
+        .get(`/sesiones?${parametros.toString()}`)
+        .then((datos) => {
+          if (activo) setSesiones(datos);
+        })
+        .catch((err) => {
+          if (activo) setError(err.message);
+        })
+        .finally(() => {
+          if (activo) setCargando(false);
+        });
+    }, 250);
 
-    return new Date(a.date) - new Date(b.date);
-  });
+    return () => {
+      activo = false;
+      clearTimeout(temporizador);
+    };
+  }, [area, modalidad, franja, tutorId, busqueda, orden]);
 
   const grupos = [];
-  sesionesOrdenadas.forEach((sesion) => {
+  sesiones.forEach((sesion) => {
     const titulo = formatearDia(sesion.date);
     const ultimoGrupo = grupos[grupos.length - 1];
 
@@ -100,7 +102,7 @@ export default function Sesiones() {
             >
               Todas
             </button>
-            {areas.map((nombreArea) => (
+            {areasDisponibles.map((nombreArea) => (
               <button
                 className="chip"
                 type="button"
@@ -193,16 +195,16 @@ export default function Sesiones() {
         {cargando && <p className="estado-pagina">Cargando sesiones…</p>}
         {error && <p className="field-error">{error}</p>}
 
-        {!cargando && !error && sesionesOrdenadas.length === 0 && (
+        {!cargando && !error && sesiones.length === 0 && (
           <p className="empty-state">No hay sesiones con esos filtros.</p>
         )}
 
-        {sesionesOrdenadas.length > 0 && orden === "seats" && (
+        {!cargando && !error && sesiones.length > 0 && orden === "seats" && (
           <div className="session-groups">
             <section className="session-group">
               <h2 className="session-group-title">Todas las sesiones</h2>
               <div className="session-group-grid">
-                {sesionesOrdenadas.map((sesion) => (
+                {sesiones.map((sesion) => (
                   <TarjetaSesion sesion={sesion} key={sesion.id} />
                 ))}
               </div>
@@ -210,7 +212,7 @@ export default function Sesiones() {
           </div>
         )}
 
-        {sesionesOrdenadas.length > 0 && orden !== "seats" && (
+        {!cargando && !error && sesiones.length > 0 && orden !== "seats" && (
           <div className="session-groups">
             {grupos.map((grupo) => (
               <section className="session-group" key={grupo.titulo}>

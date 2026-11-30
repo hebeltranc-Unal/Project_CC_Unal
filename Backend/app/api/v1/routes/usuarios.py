@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import requiere_rol, usuario_actual, usuario_actual_opcional
 from app.controllers import usuario_controller
+from app.core.exceptions import Prohibido
 from app.db.session import get_db
 from app.models.usuario import Usuario
 from app.schemas.comun import MensajeSalida
@@ -25,8 +26,6 @@ def listar(
 ):
     if rol != "tutor":
         if not usuario or usuario.rol != "coordinador":
-            from app.core.exceptions import Prohibido
-
             raise Prohibido("Solo el coordinador puede listar todos los usuarios")
     return usuario_controller.listar(db, rol)
 
@@ -41,8 +40,6 @@ def obtener(
     if detalle.get("role") in (None, "tutor"):
         return detalle
     if not usuario or usuario.rol != "coordinador":
-        from app.core.exceptions import Prohibido
-
         raise Prohibido("No tienes permiso para ver este usuario")
     return detalle
 
@@ -53,6 +50,8 @@ def crear(
     db: Session = Depends(get_db),
     _: Usuario = Depends(requiere_rol("coordinador")),
 ):
+    if datos.role != "tutor":
+        raise Prohibido("El coordinador solo puede crear tutores")
     return usuario_controller.crear(db, datos)
 
 

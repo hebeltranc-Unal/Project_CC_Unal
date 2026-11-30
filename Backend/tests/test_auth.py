@@ -74,3 +74,53 @@ def test_origen_no_permitido_en_peticiones_de_escritura(client):
     )
 
     assert respuesta.status_code == 403
+
+
+def test_registro_crea_estudiante_y_permite_login(client):
+    datos = {
+        "name": "Estudiante Nuevo",
+        "email": "nuevo.estudiante@unal.edu.co",
+        "password": "NuevaClave123",
+        "program": "Ingeniería de Sistemas",
+    }
+
+    registro = client.post("/api/v1/auth/register", json=datos)
+
+    assert registro.status_code == 201
+    assert registro.json()["role"] == "estudiante"
+
+    login = client.post(
+        "/api/v1/auth/login",
+        json={"email": datos["email"], "password": datos["password"]},
+    )
+
+    assert login.status_code == 200
+    assert login.json()["name"] == datos["name"]
+
+
+def test_registro_rechaza_correo_externo(client):
+    respuesta = client.post(
+        "/api/v1/auth/register",
+        json={
+            "name": "Estudiante Externo",
+            "email": "estudiante@gmail.com",
+            "password": "NuevaClave123",
+        },
+    )
+
+    assert respuesta.status_code == 409
+    assert "institucional" in respuesta.json()["detail"].lower()
+
+
+def test_registro_rechaza_correo_duplicado(client):
+    respuesta = client.post(
+        "/api/v1/auth/register",
+        json={
+            "name": "Estudiante Duplicado",
+            "email": "estudiante@unal.edu.co",
+            "password": "NuevaClave123",
+        },
+    )
+
+    assert respuesta.status_code == 409
+    assert "correo" in respuesta.json()["detail"].lower()

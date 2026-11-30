@@ -13,6 +13,9 @@ from app.core.security import (
 )
 from app.models.sesion_auth import SesionAuth
 from app.models.usuario import Usuario
+from app.schemas.auth import RegistroEntrada
+from app.schemas.usuario import UsuarioEntrada
+from app.services import usuario_service
 
 
 def autenticar(db: Session, email: str, password: str) -> Usuario:
@@ -24,6 +27,19 @@ def autenticar(db: Session, email: str, password: str) -> Usuario:
     if not verificar_password(password, usuario.password_hash):
         raise NoAutorizado("Correo o contraseña incorrectos")
     return usuario
+
+
+def registrar_estudiante(db: Session, datos: RegistroEntrada) -> Usuario:
+    return usuario_service.crear(
+        db,
+        UsuarioEntrada(
+            name=datos.name,
+            email=datos.email,
+            password=datos.password,
+            role="estudiante",
+            program=datos.program,
+        ),
+    )
 
 
 def crear_sesion(

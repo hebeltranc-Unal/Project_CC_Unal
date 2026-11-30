@@ -18,7 +18,12 @@ def crear(db: Session, sesion_id: str, usuario: Usuario) -> Sesion:
     if usuario.rol != "estudiante":
         raise Prohibido("Solo los estudiantes pueden inscribirse")
 
-    sesion = _cargar(db, sesion_id)
+    # Bloquea al estudiante y a la sesión para que dos inscripciones
+    # simultáneas no puedan superar el cupo ni el cruce de horario.
+    db.scalar(
+        select(Usuario).where(Usuario.id == usuario.id).with_for_update()
+    )
+    sesion = _cargar(db, sesion_id, bloquear=True)
 
     if sesion.fecha <= ahora_utc():
         raise Conflicto("La sesión ya pasó y no admite nuevas inscripciones")

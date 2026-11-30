@@ -37,7 +37,7 @@ def crear(db: Session, datos: UsuarioEntrada) -> Usuario:
         raise Conflicto("Ya existe un usuario con ese correo")
 
     password = datos.password or "Tutor123"
-    prefijo = "t" if datos.role == "tutor" else "u"
+    prefijo = {"tutor": "t", "estudiante": "e"}.get(datos.role, "u")
     usuario = Usuario(
         id=f"{prefijo}-{uuid4().hex[:10]}",
         nombre=datos.name.strip(),

@@ -1,7 +1,6 @@
 """Algoritmos implementados a mano, sin usar ``sorted`` ni ``list.sort``.
 
-Se conservan aquí las ideas del núcleo anterior: comparar intervalos y ordenar
-por mezcla (merge sort). Los services los usan para mantener la lógica de
+. Los services los usan para mantener la lógica de
 ordenamiento y de cruces en código Python puro.
 """
 

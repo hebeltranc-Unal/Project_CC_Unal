@@ -954,6 +954,7 @@ export default function Admin() {
         <ModalEditarSesion
           fila={filaEdicion}
           tutores={tutores}
+          areas={areas.map((item) => item.name)}
           alCerrar={() => setFilaEdicion(null)}
           alGuardar={(campos) => guardarEdicion(filaEdicion, campos)}
         />

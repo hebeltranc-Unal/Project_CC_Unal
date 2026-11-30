@@ -103,3 +103,18 @@ def test_coordinador_consulta_sesiones_de_cualquier_tutor(
 
     assert respuesta.status_code == 200
     assert len(respuesta.json()) == 2
+
+
+def test_coordinador_solo_crea_tutores(client, iniciar_sesion):
+    iniciar_sesion(*COORDINADOR)
+
+    respuesta = client.post(
+        "/api/v1/usuarios",
+        json=datos_tutor(
+            role="estudiante",
+            email="otro.estudiante@unal.edu.co",
+        ),
+    )
+
+    assert respuesta.status_code == 403
+    assert "tutores" in respuesta.json()["detail"].lower()
