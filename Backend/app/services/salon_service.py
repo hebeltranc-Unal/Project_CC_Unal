@@ -38,7 +38,13 @@ def crear(db: Session, datos: SalonEntrada) -> Salon:
 
 def actualizar(db: Session, salon_id: str, datos: SalonEntrada) -> Salon:
     salon = obtener(db, salon_id)
-    salon.nombre = datos.name.strip()
+    nombre = datos.name.strip()
+    repetido = db.scalar(
+        select(Salon).where(Salon.nombre == nombre, Salon.id != salon_id)
+    )
+    if repetido:
+        raise Conflicto("Ya existe un salón con ese nombre")
+    salon.nombre = nombre
     salon.capacidad = datos.capacity
     db.commit()
     db.refresh(salon)

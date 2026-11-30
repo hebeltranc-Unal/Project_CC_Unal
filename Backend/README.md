@@ -1,6 +1,7 @@
 # GEA Backend
 
-API REST del sistema GEA construida con FastAPI, SQLAlchemy y SQLite.
+API REST del sistema GEA construida con FastAPI, SQLAlchemy y SQLite en local.
+En producción usa PostgreSQL (ver [`../DEPLOY_RENDER.md`](../DEPLOY_RENDER.md)).
 
 ## Requisitos
 
@@ -47,8 +48,10 @@ Copiar `.env.example` a `.env` y ajustar si es necesario:
 
 ```text
 GEA_DATABASE_URL=sqlite:///./gea.db
+# En Render: GEA_DATABASE_URL=postgresql+psycopg://...
 GEA_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173
 GEA_SECURE_COOKIES=false
+GEA_SESSION_SAMESITE=lax
 GEA_SESSION_HOURS=8
 GEA_SESSION_IDLE_MINUTES=120
 GEA_SEED_DEMO=true

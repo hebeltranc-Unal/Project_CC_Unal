@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
 
 from app.api.v1.router import router
 from app.core.config import settings
@@ -54,6 +55,14 @@ async def manejar_error_aplicacion(_: Request, error: ErrorAplicacion):
     return JSONResponse(
         status_code=error.estado,
         content={"detail": error.mensaje},
+    )
+
+
+@app.exception_handler(IntegrityError)
+async def manejar_error_integridad(_: Request, __: IntegrityError):
+    return JSONResponse(
+        status_code=409,
+        content={"detail": "El registro ya existe o está siendo usado"},
     )
 
 

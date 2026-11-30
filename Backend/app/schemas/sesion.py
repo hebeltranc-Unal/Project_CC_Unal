@@ -32,7 +32,7 @@ class SesionEntrada(BaseModel):
     roomId: str | None = None
     capacity: int = Field(default=20, gt=0, le=500)
     description: str = ""
-    image: str = ""
+    image: str = Field(default="", max_length=500)
     kind: str = "sesion"
 
 
@@ -48,5 +48,5 @@ class SesionActualizar(BaseModel):
     roomId: str | None = None
     capacity: int | None = Field(default=None, gt=0, le=500)
     description: str | None = None
-    image: str | None = None
+    image: str | None = Field(default=None, max_length=500)
     kind: str | None = None

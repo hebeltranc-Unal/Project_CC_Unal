@@ -7,11 +7,10 @@ oferta académica y revisar reportes de ocupación.
 El proyecto está compuesto por dos aplicaciones independientes que trabajan
 juntas:
 
-- **Backend:** API REST en FastAPI con base de datos SQLite.
+- **Backend:** API REST en FastAPI con SQLite en local y PostgreSQL en producción.
 - **Frontend:** aplicación React + Vite que consume la API real.
 
-> **Estado:** implementado y probado. El frontend ya no usa `localStorage` para
-> reservas, tutores, reuniones ni sesiones. La autenticación se hace con una
+> La autenticación se hace con una
 > cookie `HttpOnly` emitida por el backend.
 
 ---
@@ -56,7 +55,7 @@ oculta opciones según el rol.
 |---|---|
 | Frontend | React 19, Vite 8, React Router 7, `lucide-react`, CSS separado |
 | Backend | Python 3.11+, FastAPI, SQLAlchemy 2, Pydantic v2, Uvicorn |
-| Base de datos | SQLite (`gea.db`) |
+| Base de datos | SQLite (`gea.db`) en local; PostgreSQL en Render |
 | Seguridad | Argon2id, cookie `HttpOnly`, tokens de sesión hasheados con SHA-256 |
 | Pruebas | `pytest`, `TestClient`, SQLite en memoria |
 
@@ -165,6 +164,7 @@ El backend lee un archivo `.env` opcional. Se puede copiar
 GEA_DATABASE_URL=sqlite:///./gea.db
 GEA_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173
 GEA_SECURE_COOKIES=false
+GEA_SESSION_SAMESITE=lax
 GEA_SESSION_HOURS=8
 GEA_SESSION_IDLE_MINUTES=120
 GEA_SEED_DEMO=true
@@ -343,6 +343,7 @@ npm run preview
 - [`Backend/ESTRUCTURA_API_REST.md`](Backend/ESTRUCTURA_API_REST.md): capas,
   archivos y responsabilidades.
 - [`Frontend/README.md`](Frontend/README.md): páginas y estructura del frontend.
+- [`DEPLOY_RENDER.md`](DEPLOY_RENDER.md): despliegue en Render con PostgreSQL.
 
 ---
 

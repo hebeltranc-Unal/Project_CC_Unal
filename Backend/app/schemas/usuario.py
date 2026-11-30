@@ -22,18 +22,18 @@ class UsuarioDetalleSalida(BaseModel):
 
 class UsuarioEntrada(BaseModel):
     name: str = Field(min_length=1, max_length=120)
-    email: str
+    email: str = Field(max_length=160)
     password: str | None = None
     role: str = "tutor"
-    program: str = ""
+    program: str = Field(default="", max_length=120)
     subjects: list[str] = Field(default_factory=list)
-    availability: str = ""
+    availability: str = Field(default="", max_length=120)
 
 
 class UsuarioActualizar(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=120)
-    email: str | None = None
+    email: str | None = Field(default=None, max_length=160)
     password: str | None = None
-    program: str | None = None
+    program: str | None = Field(default=None, max_length=120)
     subjects: list[str] | None = None
-    availability: str | None = None
+    availability: str | None = Field(default=None, max_length=120)

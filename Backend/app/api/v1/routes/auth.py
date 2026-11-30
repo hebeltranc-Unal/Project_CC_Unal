@@ -26,7 +26,7 @@ def login(
         value=token,
         httponly=True,
         secure=settings.secure_cookies,
-        samesite="lax",
+        samesite=settings.session_samesite,
         max_age=settings.session_hours * 3600,
         path="/",
     )
@@ -52,6 +52,6 @@ def logout(
         path="/",
         httponly=True,
         secure=settings.secure_cookies,
-        samesite="lax",
+        samesite=settings.session_samesite,
     )
     return resultado
