@@ -14,9 +14,9 @@
 .toast {
   min-width: 16rem;
   max-width: 22rem;
-  padding: 0.85rem 1rem;
+  padding: 0.875rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-top: 4px solid var(--unal-green);
   background: var(--card);
   color: var(--card-foreground);
   box-shadow: var(--shadow-lift);

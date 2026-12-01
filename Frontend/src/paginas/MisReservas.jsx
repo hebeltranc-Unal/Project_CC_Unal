@@ -174,7 +174,7 @@ export default function MisReservas() {
                     </span>
                     <h3>Aún no tienes sesiones</h3>
                     <p>Explora la oferta e inscríbete en una sesión con un par tutor.</p>
-                    <Link className="btn btn-primary btn-pill" to="/sesiones">
+                    <Link className="btn btn-primary" to="/sesiones">
                       Ver sesiones
                     </Link>
                   </div>

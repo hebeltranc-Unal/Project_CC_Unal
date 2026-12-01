@@ -74,7 +74,7 @@ export default function Contacto() {
         </div>
         {error && <p className="field-error">{error}</p>}
         <button
-          className="btn btn-primary btn-pill btn-block"
+          className="btn btn-primary btn-block"
           type="submit"
           disabled={enviando}
         >

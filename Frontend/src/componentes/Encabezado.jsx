@@ -52,11 +52,18 @@ export default function Encabezado() {
             target="_blank"
             rel="noreferrer"
           >
-            <Escudo />
             <span className="hide-sm">Universidad Nacional de Colombia</span>
             <span className="show-sm">UNAL</span>
           </a>
           <div className="topbar-right">
+            <a
+              className="hide-sm"
+              href="https://bogota.unal.edu.co"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Sede Bogotá
+            </a>
             <a
               className="lsc"
               href="https://unal.edu.co/accesibilidad"
@@ -73,8 +80,12 @@ export default function Encabezado() {
       <header className="site-header">
         <div className="container header-inner">
           <Link className="logo" to="/" aria-label="GEA inicio">
-            <span>GEA</span>
-            <small>Grupos de Estudio Autónomo</small>
+            <Escudo />
+            <span className="logo-mark">GEA</span>
+            <span className="logo-text">
+              <strong>Grupos de Estudio Autónomo</strong>
+              <small>Dirección Académica · Sede Bogotá</small>
+            </span>
           </Link>
 
           <nav className="main-nav" aria-label="Principal">
@@ -110,7 +121,7 @@ export default function Encabezado() {
                   Ingresar
                 </Link>
               ))}
-            <Link className="btn btn-primary btn-sm btn-pill" to="/sesiones">
+            <Link className="btn btn-primary btn-sm" to="/sesiones">
               Agendar sesión
             </Link>
           </div>

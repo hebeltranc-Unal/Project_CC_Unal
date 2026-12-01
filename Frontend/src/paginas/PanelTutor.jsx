@@ -99,7 +99,7 @@ export default function PanelTutor() {
             </p>
           </div>
           <button
-            className="btn btn-primary btn-pill"
+            className="btn btn-primary"
             type="button"
             onClick={() => setModalCrear(true)}
           >

@@ -11,12 +11,8 @@ import "./estilos/paginas/inicio.css";
 import "./estilos/componentes/secciones.css";
 import "./estilos/componentes/etiquetas.css";
 import "./estilos/componentes/tarjetaSesion.css";
-import "./estilos/componentes/pasos.css";
-import "./estilos/componentes/estadisticas.css";
 import "./estilos/componentes/tarjetaRecurso.css";
-import "./estilos/componentes/banner.css";
 import "./estilos/componentes/tarjetaTutor.css";
-import "./estilos/componentes/cta.css";
 import "./estilos/componentes/pieDePagina.css";
 
 // Páginas del sitio
@@ -30,6 +26,7 @@ import "./estilos/paginas/login.css";
 // Modales y avisos
 import "./estilos/componentes/modal.css";
 import "./estilos/componentes/notificaciones.css";
+import "./estilos/componentes/listaDesplegable.css";
 
 // Panel administrativo
 import "./estilos/paginas/admin.css";

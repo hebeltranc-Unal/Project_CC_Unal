@@ -18,7 +18,6 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border: 1px solid var(--admin-border);
-  border-radius: 1.25rem;
   background: var(--admin-surface);
 }
 
@@ -39,8 +38,7 @@
   padding: 2rem;
   text-align: center;
   color: var(--admin-muted);
-  background: radial-gradient(circle at 50% 28%, color-mix(in oklch, var(--admin-accent) 13%, transparent), transparent 65%),
-    var(--admin-surface);
+  background: var(--admin-surface-2);
 }
 
 .admin-cover-placeholder .icon {
@@ -57,7 +55,7 @@
 }
 
 .admin-cover-placeholder small {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 
 .admin-cover-controls {
@@ -68,9 +66,9 @@
 
 .admin-cover-label {
   color: var(--admin-muted);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -84,7 +82,6 @@
   min-width: 0;
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--admin-border);
-  border-radius: 0.6rem;
   background: var(--admin-surface);
   color: var(--admin-text);
   font-size: 0.8rem;
@@ -100,7 +97,6 @@
   place-items: center;
   width: 2.75rem;
   border: 1px solid var(--admin-border);
-  border-radius: 0.6rem;
   background: var(--admin-surface);
   color: var(--admin-muted);
   cursor: pointer;
@@ -124,7 +120,6 @@
   overflow: hidden;
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 0.85rem;
   background: var(--admin-surface);
   color: var(--admin-text);
   text-align: left;
@@ -143,7 +138,7 @@
 .admin-cover-preset span {
   display: block;
   padding: 0.5rem 0.65rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
@@ -172,7 +167,7 @@
   border-radius: 50%;
   background: var(--admin-cream);
   color: var(--admin-cream-foreground);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
@@ -195,10 +190,9 @@
   gap: 0.4rem;
   padding: 0.4rem 0.7rem;
   border: 1px solid var(--admin-border);
-  border-radius: 999px;
   background: color-mix(in oklch, var(--admin-surface) 55%, transparent);
   color: var(--admin-muted);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 
 .admin-pill .icon {
@@ -214,7 +208,6 @@
   width: 100%;
   padding: 0;
   border: 0;
-  border-radius: 0;
   background: transparent;
   color: var(--admin-text);
   font-family: var(--font-serif);
@@ -244,7 +237,6 @@
   gap: 0.15rem;
   padding: 0.35rem;
   border: 1px solid var(--admin-border);
-  border-radius: 0.9rem;
   background: var(--admin-surface);
 }
 
@@ -266,7 +258,7 @@
   gap: 0.4rem;
   min-width: 4.25rem;
   color: var(--admin-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
 }
 
 .admin-datetime-label .icon {
@@ -275,11 +267,9 @@
 }
 
 .admin-datetime-row input[type="date"],
-.admin-datetime-row input[type="time"],
-.admin-datetime-row select {
+.admin-datetime-row input[type="time"] {
   padding: 0.45rem 0.55rem;
   border: 1px solid transparent;
-  border-radius: 0.5rem;
   background: var(--admin-surface-2);
   color: var(--admin-text);
   font-size: 0.8rem;
@@ -295,12 +285,6 @@
   width: 6.5rem;
 }
 
-.admin-datetime-row select {
-  flex: none;
-  width: 6.5rem;
-  margin-left: auto;
-}
-
 .admin-end-time {
   flex: 1;
   color: var(--admin-text);
@@ -313,10 +297,9 @@
   gap: 0.55rem;
   padding: 0.75rem 0.85rem;
   border: 1px solid var(--admin-border);
-  border-radius: 0.9rem;
   background: var(--admin-surface);
   color: var(--admin-muted);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 
 .admin-timezone .icon {
@@ -327,13 +310,13 @@
 .admin-timezone strong {
   display: block;
   color: var(--admin-text);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
 .admin-timezone small {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
 }
 
 .admin-row {
@@ -341,7 +324,6 @@
   gap: 0.85rem;
   padding: 1rem;
   border: 1px solid var(--admin-border);
-  border-radius: 0.9rem;
   background: var(--admin-surface);
 }
 
@@ -374,29 +356,8 @@
   font-weight: 500;
 }
 
-.admin-row-head select {
-  width: auto;
-  max-width: 55%;
-  padding: 0.4rem 0.55rem;
-  border: 1px solid transparent;
-  border-radius: 0.5rem;
-  background: var(--admin-surface-2);
-  color: var(--admin-text);
-  font-size: 0.78rem;
-}
-
 .admin-row-sub {
   margin-top: 0.5rem;
-}
-
-.admin-row-sub select {
-  width: 100%;
-  padding: 0.55rem 0.6rem;
-  border: 1px solid var(--admin-border);
-  border-radius: 0.55rem;
-  background: var(--admin-bg);
-  color: var(--admin-text);
-  font-size: 0.8rem;
 }
 
 .admin-row-label {
@@ -428,18 +389,16 @@
 }
 
 .admin-options {
-  overflow: hidden;
   border: 1px solid var(--admin-border);
-  border-radius: 0.9rem;
   background: var(--admin-surface);
 }
 
 .admin-options-title {
   padding: 0.85rem 1rem 0.45rem;
   color: var(--admin-muted);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -466,7 +425,6 @@
   height: 0.9rem;
 }
 
-.admin-option-row select,
 .admin-option-row input {
   flex: 1;
   min-width: 0;
@@ -478,15 +436,10 @@
   text-align: right;
 }
 
-.admin-option-row select {
-  cursor: pointer;
-}
-
 .admin-option-row input::placeholder {
   color: color-mix(in oklch, var(--admin-muted) 72%, transparent);
 }
 
-.admin-option-row select:focus,
 .admin-option-row input:focus {
   outline: none;
 }
@@ -499,9 +452,8 @@
   width: 100%;
   padding: 0.95rem 1.25rem;
   border: 0;
-  border-radius: 0.85rem;
-  background: var(--admin-cream);
-  color: var(--admin-cream-foreground);
+  background: var(--primary);
+  color: var(--primary-foreground);
   font: inherit;
   font-size: 0.95rem;
   font-weight: 600;
@@ -511,7 +463,7 @@
 }
 
 .admin-create-btn:hover {
-  background: oklch(0.985 0.012 85);
+  background: var(--primary-hover);
   transform: translateY(-1px);
 }
 

@@ -93,3 +93,28 @@ export function horaBogota(fecha) {
   const hora = Number(formatoHora24.format(new Date(fecha)));
   return hora === 24 ? 0 : hora;
 }
+
+const formatoDiaSemana = new Intl.DateTimeFormat("es-CO", {
+  weekday: "short",
+  timeZone: "UTC",
+});
+
+export function minutosDelDia(fecha) {
+  const [hora, minutos] = horaParaInput(fecha).split(":").map(Number);
+  return hora * 60 + minutos;
+}
+
+export function sumarDias(dia, cantidad) {
+  const fecha = new Date(`${dia}T12:00:00Z`);
+  fecha.setUTCDate(fecha.getUTCDate() + cantidad);
+  return fecha.toISOString().slice(0, 10);
+}
+
+export function inicioDeSemana(dia) {
+  const diaSemana = new Date(`${dia}T12:00:00Z`).getUTCDay();
+  return sumarDias(dia, diaSemana === 0 ? -6 : 1 - diaSemana);
+}
+
+export function nombreDiaCorto(dia) {
+  return capitalizar(formatoDiaSemana.format(new Date(`${dia}T12:00:00Z`)).replace(".", ""));
+}

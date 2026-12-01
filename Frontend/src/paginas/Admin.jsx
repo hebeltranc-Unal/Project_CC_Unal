@@ -13,6 +13,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import Escudo from "../componentes/Escudo";
 import FormularioSesion from "../componentes/FormularioSesion";
+import ListaDesplegable from "../componentes/ListaDesplegable";
 import ModalEditarSesion from "../componentes/ModalEditarSesion";
 import ModalInscritos from "../componentes/ModalInscritos";
 import ModalSalon from "../componentes/ModalSalon";
@@ -280,9 +281,10 @@ export default function Admin() {
           <div className="admin-topbar-inner">
             <Link className="admin-brand" to="/" aria-label="GEA, volver al sitio">
               <Escudo />
+              <span className="logo-mark">GEA</span>
               <span className="admin-brand-text">
-                <strong>GEA</strong>
-                <small>Administración</small>
+                <strong>Administración</strong>
+                <small>Sede Bogotá</small>
               </span>
             </Link>
 
@@ -581,45 +583,36 @@ export default function Admin() {
                           />
                         </label>
 
-                        <label className="admin-filter">
-                          <span className="sr-only">Filtrar por área</span>
-                          <select
-                            value={filtrosInscripciones.area}
-                            onChange={(evento) =>
-                              setFiltrosInscripciones({
-                                ...filtrosInscripciones,
-                                area: evento.target.value,
-                              })
+                        <div className="admin-filter">
+                          <ListaDesplegable
+                            etiqueta="Filtrar por área"
+                            valor={filtrosInscripciones.area}
+                            alCambiar={(area) =>
+                              setFiltrosInscripciones({ ...filtrosInscripciones, area })
                             }
-                          >
-                            <option value="">Todas las áreas</option>
-                            {areas.map((area) => (
-                              <option value={area.name} key={area.id}>
-                                {area.name}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
+                            opciones={[
+                              { valor: "", texto: "Todas las áreas" },
+                              ...areas.map((area) => ({ valor: area.name, texto: area.name })),
+                            ]}
+                          />
+                        </div>
 
-                        <label className="admin-filter">
-                          <span className="sr-only">Filtrar por sesión</span>
-                          <select
-                            value={filtrosInscripciones.sesionId}
-                            onChange={(evento) =>
-                              setFiltrosInscripciones({
-                                ...filtrosInscripciones,
-                                sesionId: evento.target.value,
-                              })
+                        <div className="admin-filter">
+                          <ListaDesplegable
+                            etiqueta="Filtrar por sesión"
+                            valor={filtrosInscripciones.sesionId}
+                            alCambiar={(sesionId) =>
+                              setFiltrosInscripciones({ ...filtrosInscripciones, sesionId })
                             }
-                          >
-                            <option value="">Todas las sesiones</option>
-                            {sesiones.map((fila) => (
-                              <option value={fila.id} key={fila.id}>
-                                {fila.title} · {formatearFechaHora(fila.date)}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
+                            opciones={[
+                              { valor: "", texto: "Todas las sesiones" },
+                              ...sesiones.map((fila) => ({
+                                valor: fila.id,
+                                texto: `${fila.title} · ${formatearFechaHora(fila.date)}`,
+                              })),
+                            ]}
+                          />
+                        </div>
 
                         <a
                           className="admin-create-btn admin-create-btn-sm"

@@ -33,7 +33,6 @@
   width: 2.75rem;
   height: 2.75rem;
   flex: none;
-  border-radius: 0.75rem;
   background: var(--primary-soft);
   color: var(--primary);
 }
@@ -49,9 +48,8 @@
   gap: 1.25rem;
   padding: 2rem;
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-top: 6px solid var(--unal-green);
   background: var(--card);
-  box-shadow: var(--shadow-soft);
 }
 
 .form-stack {
@@ -64,7 +62,7 @@
   display: block;
   margin-bottom: 0.5rem;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .field textarea {
@@ -74,6 +72,6 @@
 
 .field-error {
   margin-top: 0.375rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--destructive);
 }

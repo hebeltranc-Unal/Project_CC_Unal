@@ -2,10 +2,10 @@
 
 .tag {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 2px;
+  font-size: 0.8125rem;
+  font-weight: 700;
 }
 
 .tag-primary {
@@ -26,4 +26,30 @@
 .tag-muted {
   background: var(--muted);
   color: var(--muted-foreground);
+}
+
+/* Colores por área */
+
+.area-math {
+  --area-color: #35651e;
+  --area-soft: #e4efdc;
+  --area-text: #1f3b12;
+}
+
+.area-science {
+  --area-color: #0b6e64;
+  --area-soft: #ddf0ec;
+  --area-text: #08463f;
+}
+
+.area-engineering {
+  --area-color: #333333;
+  --area-soft: #e9e9e9;
+  --area-text: #222222;
+}
+
+.area-humanities {
+  --area-color: #5c6b1a;
+  --area-soft: #eef3d6;
+  --area-text: #3a4410;
 }

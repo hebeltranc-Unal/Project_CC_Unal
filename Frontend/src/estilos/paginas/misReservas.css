@@ -14,17 +14,16 @@
 }
 
 .account-card {
-  padding: 1.75rem;
+  padding: 1.5rem;
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-top: 6px solid var(--unal-green);
   background: var(--card);
-  box-shadow: var(--shadow-soft);
 }
 
 .account-card h2 {
   font-family: var(--font-sans);
-  font-size: 1.15rem;
-  font-weight: 500;
+  font-size: 1.125rem;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
@@ -42,9 +41,9 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.84rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 0.9375rem;
 }
 
 .account-list > div:last-child {
@@ -59,7 +58,7 @@
 .account-list dd {
   min-width: 0;
   margin: 0;
-  font-weight: 500;
+  font-weight: 700;
   overflow-wrap: anywhere;
   text-align: right;
 }
@@ -73,7 +72,7 @@
 }
 
 .section-heading-inline h2 {
-  font-size: clamp(1.60rem, 3vw, 2.1rem);
+  font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
 .reservation-list {
@@ -87,11 +86,14 @@
   grid-template-columns: 4.1rem minmax(0, 1fr) auto;
   gap: 1.15rem;
   align-items: center;
-  padding: 1.25rem;
+  padding: 1rem 1.25rem;
   border: 1px solid var(--border);
-  border-radius: 1rem;
   background: var(--card);
-  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.2s;
+}
+
+.reservation-card:hover {
+  box-shadow: var(--shadow-lift);
 }
 
 .reservation-card-demo {
@@ -106,22 +108,22 @@
   justify-content: center;
   align-self: stretch;
   min-height: 4rem;
-  border-radius: 0.75rem;
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
 }
 
 .reservation-date span {
   font-family: var(--font-serif);
-  font-size: 1.6rem;
+  font-size: 1.75rem;
+  font-weight: 700;
   line-height: 1;
 }
 
 .reservation-date small {
-  margin-top: 0.15rem;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--unal-lime-soft);
 }
 
 .reservation-body {
@@ -138,22 +140,22 @@
 .reservation-code {
   overflow: hidden;
   color: var(--muted-foreground);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .reservation-body h3 {
   font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
 .reservation-meta {
   margin-top: 0.25rem;
-  color: var(--muted-foreground);
-  font-size: 0.78rem;
+  color: #4b4b4b;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
@@ -166,11 +168,10 @@
 
 .reservation-demo-note {
   margin-top: 1rem;
-  padding: 0.9rem 1rem;
-  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
   background: var(--accent);
   color: var(--accent-foreground);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -184,23 +185,22 @@
   align-items: center;
   gap: 0.8rem;
   padding: 2.75rem 1.5rem;
-  border: 1px dashed var(--border);
-  border-radius: 1rem;
-  background: color-mix(in oklch, var(--card) 70%, transparent);
+  border: 1px dashed var(--input);
+  background: #fafafa;
   text-align: center;
 }
 
 .empty-panel h3 {
   font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
 .empty-panel p {
   max-width: 26rem;
   color: var(--muted-foreground);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
 }
 
 .empty-panel .btn {

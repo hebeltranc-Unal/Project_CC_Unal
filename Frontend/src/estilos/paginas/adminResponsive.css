@@ -64,7 +64,7 @@
 
   .admin-nav-item {
     padding: 0.45rem 0.55rem;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
 
   .admin-nav-item .icon {
@@ -72,12 +72,12 @@
   }
 
   .admin-site-link {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
 
   .admin-logout-btn {
     padding: 0.45rem 0.65rem;
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
   }
 
   .admin-summary-item strong {
@@ -85,7 +85,7 @@
   }
 
   .admin-summary-item span {
-    font-size: 0.62rem;
+    font-size: 0.8125rem;
   }
 
   .admin-cover-preview {
@@ -119,8 +119,7 @@
     width: 100%;
   }
 
-  .admin-datetime-row select {
-    width: 100%;
+  .admin-datetime-row .dropdown {
     margin-left: 0;
   }
 
