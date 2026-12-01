@@ -20,7 +20,7 @@
 
 .admin-created-head span {
   color: var(--admin-muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -37,7 +37,6 @@
   gap: 0.85rem;
   padding: 0.7rem;
   border: 1px solid var(--admin-border);
-  border-radius: 0.9rem;
   background: var(--admin-surface);
 }
 
@@ -45,7 +44,6 @@
 .admin-meeting-thumb-empty {
   width: 5rem;
   height: 5rem;
-  border-radius: 0.65rem;
   background: var(--admin-surface-2);
 }
 
@@ -87,7 +85,7 @@
 
 .admin-meeting-meta {
   color: var(--admin-muted);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
 }
 
@@ -95,7 +93,7 @@
   display: -webkit-box;
   overflow: hidden;
   color: var(--admin-muted);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -108,10 +106,9 @@
 .admin-meeting .tag {
   flex: none;
   padding: 0.2rem 0.5rem;
-  border-radius: 999px;
   background: color-mix(in oklch, var(--admin-accent) 16%, transparent);
-  color: var(--admin-accent);
-  font-size: 0.6rem;
+  color: var(--primary-hover);
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -120,11 +117,10 @@
 .admin-delete {
   padding: 0.3rem 0.55rem;
   border: 1px solid color-mix(in oklch, var(--destructive) 45%, var(--admin-border));
-  border-radius: 0.45rem;
   background: transparent;
-  color: color-mix(in oklch, var(--destructive) 78%, white);
+  color: var(--destructive);
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 
@@ -135,7 +131,6 @@
 .admin-empty {
   padding: 1.5rem;
   border: 1px dashed var(--admin-border);
-  border-radius: 0.85rem;
   color: var(--admin-muted);
   font-size: 0.85rem;
   text-align: center;
@@ -144,6 +139,6 @@
 .admin-note {
   margin-top: 1rem;
   color: var(--admin-muted);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
 }

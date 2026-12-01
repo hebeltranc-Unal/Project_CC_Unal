@@ -3,7 +3,6 @@
 .admin-table-card {
   padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--admin-border);
-  border-radius: 1rem;
   background: color-mix(in oklch, var(--admin-surface) 88%, transparent);
 }
 
@@ -18,7 +17,7 @@
   display: none;
   margin-bottom: 0.75rem;
   color: var(--admin-muted);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .admin-page .table-wrap {
@@ -37,7 +36,7 @@
   padding: 0.65rem 0.75rem;
   border-bottom: 1px solid var(--admin-border);
   color: var(--admin-muted);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-align: left;
@@ -69,17 +68,16 @@
   display: block;
   margin-top: 0.15rem;
   color: var(--admin-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
 }
 
 .admin-page .table-tag {
   display: inline-block;
   margin-top: 0.35rem;
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
   background: color-mix(in oklch, var(--admin-accent) 15%, transparent);
-  color: var(--admin-accent);
-  font-size: 0.62rem;
+  color: var(--primary-hover);
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -105,7 +103,7 @@
   border-color: var(--admin-border);
   background: var(--admin-surface);
   color: var(--admin-text);
-  box-shadow: 0 20px 50px -20px oklch(0 0 0 / 0.8);
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.15);
 }
 
 .admin-page .toast p {
@@ -129,7 +127,6 @@
 .admin-create-btn-sm {
   width: auto;
   padding: 0.65rem 1rem;
-  border-radius: 0.65rem;
   font-size: 0.8rem;
 }
 
@@ -145,15 +142,13 @@
   align-items: center;
 }
 
-.admin-filter input,
-.admin-filter select {
+.admin-filter input {
   min-height: 2.35rem;
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--admin-border);
-  border-radius: 0.55rem;
   background: var(--admin-surface);
   color: var(--admin-text);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
 }
 
 .admin-filter input {
@@ -164,7 +159,6 @@
   color: color-mix(in oklch, var(--admin-muted) 80%, transparent);
 }
 
-.admin-filter select:focus,
 .admin-filter input:focus {
   outline: none;
   border-color: color-mix(in oklch, var(--admin-accent) 55%, var(--admin-border));
@@ -179,11 +173,10 @@
 .admin-action {
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--admin-border);
-  border-radius: 0.4rem;
   background: transparent;
   color: var(--admin-muted);
   font: inherit;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   cursor: pointer;
   transition: border-color 0.2s, background-color 0.2s, color 0.2s;
 }
@@ -196,7 +189,7 @@
 
 .admin-action-danger {
   border-color: color-mix(in oklch, var(--destructive) 35%, var(--admin-border));
-  color: color-mix(in oklch, var(--destructive) 78%, white);
+  color: var(--destructive);
 }
 
 .admin-action-danger:hover {

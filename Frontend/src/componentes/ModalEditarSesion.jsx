@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { fechaParaInput, horaParaInput } from "../utilidades/fechas";
 import BotonCerrar from "./BotonCerrar";
+import ListaDesplegable from "./ListaDesplegable";
 import Modal from "./Modal";
+
+const DURACIONES = [
+  { valor: "60", texto: "60 min" },
+  { valor: "90", texto: "90 min" },
+  { valor: "120", texto: "120 min" },
+];
 
 export default function ModalEditarSesion({
   fila,
@@ -28,10 +35,13 @@ export default function ModalEditarSesion({
 
   const areasDisponibles = [...new Set([...areas, datos.area].filter(Boolean))];
 
-  function cambiar(evento) {
-    const { name, value } = evento.target;
-    setDatos({ ...datos, [name]: value });
+  function cambiarCampo(nombre, valor) {
+    setDatos({ ...datos, [nombre]: valor });
     setError("");
+  }
+
+  function cambiar(evento) {
+    cambiarCampo(evento.target.name, evento.target.value);
   }
 
   async function enviar(evento) {
@@ -122,44 +132,44 @@ export default function ModalEditarSesion({
 
               <div className="field">
                 <label htmlFor="edit-area">Área</label>
-                <select id="edit-area" name="area" value={datos.area} onChange={cambiar}>
-                  {areasDisponibles.map((area) => (
-                    <option value={area} key={area}>
-                      {area}
-                    </option>
-                  ))}
-                </select>
+                <ListaDesplegable
+                  id="edit-area"
+                  etiqueta="Área"
+                  valor={datos.area}
+                  alCambiar={(valor) => cambiarCampo("area", valor)}
+                  opciones={areasDisponibles.map((area) => ({ valor: area, texto: area }))}
+                />
               </div>
 
               <div className="field">
                 <label htmlFor="edit-tutor">Tutor</label>
-                <select
+                <ListaDesplegable
                   id="edit-tutor"
-                  name="tutorId"
-                  value={datos.tutorId}
-                  onChange={cambiar}
-                  required
-                >
-                  <option value="">Selecciona un tutor</option>
-                  {tutores.map((tutor) => (
-                    <option value={tutor.id} key={tutor.id}>
-                      {tutor.name} · {tutor.career}
-                    </option>
-                  ))}
-                </select>
+                  etiqueta="Tutor"
+                  valor={datos.tutorId}
+                  alCambiar={(valor) => cambiarCampo("tutorId", valor)}
+                  opciones={[
+                    { valor: "", texto: "Selecciona un tutor" },
+                    ...tutores.map((tutor) => ({
+                      valor: tutor.id,
+                      texto: `${tutor.name} · ${tutor.career}`,
+                    })),
+                  ]}
+                />
               </div>
 
               <div className="field">
                 <label htmlFor="edit-modality">Modalidad</label>
-                <select
+                <ListaDesplegable
                   id="edit-modality"
-                  name="modalidad"
-                  value={datos.modalidad}
-                  onChange={cambiar}
-                >
-                  <option value="presencial">Presencial</option>
-                  <option value="virtual">Virtual</option>
-                </select>
+                  etiqueta="Modalidad"
+                  valor={datos.modalidad}
+                  alCambiar={(valor) => cambiarCampo("modalidad", valor)}
+                  opciones={[
+                    { valor: "presencial", texto: "Presencial" },
+                    { valor: "virtual", texto: "Virtual" },
+                  ]}
+                />
               </div>
 
               <div className="field field-wide">
@@ -200,16 +210,13 @@ export default function ModalEditarSesion({
 
               <div className="field">
                 <label htmlFor="edit-duration">Duración</label>
-                <select
+                <ListaDesplegable
                   id="edit-duration"
-                  name="duracion"
-                  value={datos.duracion}
-                  onChange={cambiar}
-                >
-                  <option value="60">60 min</option>
-                  <option value="90">90 min</option>
-                  <option value="120">120 min</option>
-                </select>
+                  etiqueta="Duración"
+                  valor={datos.duracion}
+                  alCambiar={(valor) => cambiarCampo("duracion", valor)}
+                  opciones={DURACIONES}
+                />
               </div>
 
               <div className="field">

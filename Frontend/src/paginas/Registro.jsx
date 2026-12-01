@@ -144,7 +144,7 @@ export default function Registro() {
           )}
 
           <button
-            className="btn btn-primary btn-block btn-pill"
+            className="btn btn-primary btn-block"
             type="submit"
             disabled={enviando}
           >

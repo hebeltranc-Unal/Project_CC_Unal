@@ -11,6 +11,7 @@ import {
 import { portadas } from "../datos/datos";
 import { api } from "../servicios/api";
 import { fechaHoyBogota, formatearHora } from "../utilidades/fechas";
+import ListaDesplegable from "./ListaDesplegable";
 
 const ESTADO_INICIAL = {
   titulo: "",
@@ -26,6 +27,17 @@ const ESTADO_INICIAL = {
   descripcion: "",
   imagen: "",
 };
+
+const DURACIONES = [
+  { valor: "60", texto: "60 min" },
+  { valor: "90", texto: "90 min" },
+  { valor: "120", texto: "120 min" },
+];
+
+const MODALIDADES = [
+  { valor: "presencial", texto: "Presencial" },
+  { valor: "virtual", texto: "Virtual" },
+];
 
 function imagenSegura(valor) {
   const src = String(valor ?? "").trim();
@@ -94,14 +106,16 @@ export default function FormularioSesion({
     setHoraFin(formatearHora(fin));
   }, [formulario.fecha, formulario.hora, formulario.duracion]);
 
-  function cambiar(evento) {
-    const { name, value } = evento.target;
-    setFormulario({ ...formulario, [name]: value });
+  function cambiarCampo(nombre, valor) {
+    setFormulario({ ...formulario, [nombre]: valor });
     setError("");
   }
 
-  function cambiarModalidad(evento) {
-    const modalidad = evento.target.value;
+  function cambiar(evento) {
+    cambiarCampo(evento.target.name, evento.target.value);
+  }
+
+  function cambiarModalidad(modalidad) {
     setFormulario({
       ...formulario,
       modalidad,
@@ -110,8 +124,7 @@ export default function FormularioSesion({
     setError("");
   }
 
-  function cambiarSalon(evento) {
-    const salonId = evento.target.value;
+  function cambiarSalon(salonId) {
     const salon = salones.find((item) => item.id === salonId);
     let capacidad = formulario.capacidad;
 
@@ -336,17 +349,13 @@ export default function FormularioSesion({
               <label className="sr-only" htmlFor="meeting-duration">
                 Duración
               </label>
-              <select
+              <ListaDesplegable
                 id="meeting-duration"
-                name="duracion"
-                aria-label="Duración"
-                value={formulario.duracion}
-                onChange={cambiar}
-              >
-                <option value="60">60 min</option>
-                <option value="90">90 min</option>
-                <option value="120">120 min</option>
-              </select>
+                etiqueta="Duración"
+                valor={formulario.duracion}
+                alCambiar={(valor) => cambiarCampo("duracion", valor)}
+                opciones={DURACIONES}
+              />
             </div>
           </div>
 
@@ -369,15 +378,13 @@ export default function FormularioSesion({
               <label className="sr-only" htmlFor="meeting-modality">
                 Modalidad
               </label>
-              <select
+              <ListaDesplegable
                 id="meeting-modality"
-                name="modalidad"
-                value={formulario.modalidad}
-                onChange={cambiarModalidad}
-              >
-                <option value="presencial">Presencial</option>
-                <option value="virtual">Virtual</option>
-              </select>
+                etiqueta="Modalidad"
+                valor={formulario.modalidad}
+                alCambiar={cambiarModalidad}
+                opciones={MODALIDADES}
+              />
             </div>
 
             {formulario.modalidad === "presencial" && (
@@ -385,20 +392,19 @@ export default function FormularioSesion({
                 <label className="sr-only" htmlFor="meeting-room">
                   Salón
                 </label>
-                <select
+                <ListaDesplegable
                   id="meeting-room"
-                  name="salonId"
-                  required
-                  value={formulario.salonId}
-                  onChange={cambiarSalon}
-                >
-                  <option value="">Selecciona un salón</option>
-                  {salones.map((salon) => (
-                    <option value={salon.id} key={salon.id}>
-                      {salon.name} · {salon.capacity} cupos
-                    </option>
-                  ))}
-                </select>
+                  etiqueta="Salón"
+                  valor={formulario.salonId}
+                  alCambiar={cambiarSalon}
+                  opciones={[
+                    { valor: "", texto: "Selecciona un salón" },
+                    ...salones.map((salon) => ({
+                      valor: salon.id,
+                      texto: `${salon.name} · ${salon.capacity} cupos`,
+                    })),
+                  ]}
+                />
               </div>
             )}
           </div>
@@ -433,20 +439,19 @@ export default function FormularioSesion({
             <label className="sr-only" htmlFor="meeting-tutor">
               Tutor
             </label>
-            <select
+            <ListaDesplegable
               id="meeting-tutor"
-              name="tutorId"
-              required
-              value={formulario.tutorId}
-              onChange={cambiar}
-            >
-              <option value="">Selecciona un tutor</option>
-              {tutores.map((tutor) => (
-                <option value={tutor.id} key={tutor.id}>
-                  {tutor.name} · {tutor.career}
-                </option>
-              ))}
-            </select>
+              etiqueta="Tutor"
+              valor={formulario.tutorId}
+              alCambiar={(valor) => cambiarCampo("tutorId", valor)}
+              opciones={[
+                { valor: "", texto: "Selecciona un tutor" },
+                ...tutores.map((tutor) => ({
+                  valor: tutor.id,
+                  texto: `${tutor.name} · ${tutor.career}`,
+                })),
+              ]}
+            />
           </div>
 
           <div className="admin-option-row">
@@ -456,13 +461,13 @@ export default function FormularioSesion({
             <label className="sr-only" htmlFor="meeting-area">
               Área
             </label>
-            <select id="meeting-area" name="area" value={formulario.area} onChange={cambiar}>
-              {areasDisponibles.map((area) => (
-                <option value={area} key={area}>
-                  {area}
-                </option>
-              ))}
-            </select>
+            <ListaDesplegable
+              id="meeting-area"
+              etiqueta="Área"
+              valor={formulario.area}
+              alCambiar={(valor) => cambiarCampo("area", valor)}
+              opciones={areasDisponibles.map((area) => ({ valor: area, texto: area }))}
+            />
           </div>
 
           <div className="admin-option-row">

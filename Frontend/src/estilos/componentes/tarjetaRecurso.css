@@ -1,14 +1,33 @@
 /* Tarjeta de recurso */
 
 .resource-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.75rem;
+  padding: 1.5rem;
   border: 1px solid var(--border);
-  border-radius: 1rem;
   background: var(--card);
-  box-shadow: var(--shadow-soft);
+  transition: background-color 0.15s;
+}
+
+.resource-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -1px -1px;
+  height: 4px;
+  background: var(--unal-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+.resource-card:hover {
+  background: #fafafa;
+}
+
+.resource-card:hover::after {
+  transform: scaleX(1);
 }
 
 .resource-icon {
@@ -16,36 +35,35 @@
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border-radius: 0.75rem;
   background: var(--primary-soft);
   color: var(--primary);
 }
 
 .resource-icon .icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 .resource-card h3 {
-  margin-top: 1.5rem;
-  font-size: 1.5rem;
-  font-weight: 500;
+  margin-top: 1.25rem;
+  font-size: 1.375rem;
+  font-weight: 700;
 }
 
 .resource-card p {
   flex: 1;
-  margin-top: 0.75rem;
-  color: var(--muted-foreground);
+  margin-top: 0.5rem;
+  color: #4b4b4b;
 }
 
 .resource-more {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   color: var(--primary);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
 .resource-card:hover .resource-more .icon {

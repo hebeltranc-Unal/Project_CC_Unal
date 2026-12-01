@@ -20,8 +20,7 @@
 }
 
 .modal::backdrop {
-  background: color-mix(in oklch, var(--foreground) 40%, transparent);
-  backdrop-filter: blur(4px);
+  background: rgb(0 0 0 / 0.5);
 }
 
 .modal-card {
@@ -29,7 +28,7 @@
   width: min(100%, 28rem);
   margin: auto;
   padding: 1.5rem;
-  border-radius: 1rem;
+  border-top: 6px solid var(--unal-green);
   background: var(--card);
   color: var(--card-foreground);
   box-shadow: var(--shadow-lift);
@@ -50,7 +49,6 @@
   place-items: center;
   padding: 0.25rem;
   border: 0;
-  border-radius: 0.375rem;
   background: transparent;
   color: var(--muted-foreground);
   cursor: pointer;
@@ -63,8 +61,9 @@
 
 .modal-title {
   padding-right: 2rem;
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .modal-desc {
@@ -79,10 +78,9 @@
 
 .sent-note {
   padding: 1rem;
-  border-radius: 0.75rem;
   background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 0.875rem;
+  color: var(--primary-hover);
+  font-size: 0.9375rem;
 }
 
 .modal-wide {
@@ -137,14 +135,14 @@
 }
 
 .enrolled-body strong {
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
 .enrolled-body span {
   overflow: hidden;
   color: var(--muted-foreground);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

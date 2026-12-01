@@ -1,34 +1,78 @@
 /* Base, variables, tipografía, utilidades y botones */
 
+@font-face {
+  font-family: "Ancizar Sans";
+  src: url("/fonts/ancizarsans-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ancizar Sans";
+  src: url("/fonts/ancizarsans-bold.woff") format("woff");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ancizar Sans";
+  src: url("/fonts/ancizarsans-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ancizar Serif";
+  src: url("/fonts/ancizarserif-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ancizar Serif";
+  src: url("/fonts/ancizarserif-bold.woff") format("woff");
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+/* Paleta institucional UNAL, sede Bogotá */
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.985 0.006 85);
-  --foreground: oklch(0.22 0.02 160);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.02 160);
-  --primary: oklch(0.38 0.07 162);
-  --primary-foreground: oklch(0.985 0.006 85);
-  --primary-soft: oklch(0.94 0.03 160);
-  --secondary: oklch(0.955 0.012 85);
-  --secondary-foreground: oklch(0.25 0.02 160);
-  --muted: oklch(0.955 0.01 85);
-  --muted-foreground: oklch(0.47 0.02 160);
-  --accent: oklch(0.93 0.05 80);
-  --accent-foreground: oklch(0.35 0.06 60);
-  --highlight: oklch(0.72 0.12 70);
-  --institutional: oklch(0.27 0.01 160);
-  --institutional-foreground: oklch(0.95 0.005 85);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.012 85);
-  --input: oklch(0.9 0.012 85);
-  --ring: oklch(0.45 0.08 162);
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Inter Tight", "Inter", system-ui, sans-serif;
-  --gradient-soft: radial-gradient(60% 60% at 15% 10%, oklch(0.94 0.04 160 / 0.9), transparent 70%),
-    radial-gradient(50% 50% at 90% 20%, oklch(0.94 0.05 80 / 0.8), transparent 70%);
-  --gradient-overlay: linear-gradient(90deg, oklch(0.18 0.03 160 / 0.82) 0%, oklch(0.18 0.03 160 / 0.45) 55%, transparent 100%);
-  --shadow-soft: 0 1px 2px oklch(0.3 0.03 160 / 0.04), 0 8px 24px -12px oklch(0.3 0.03 160 / 0.12);
-  --shadow-lift: 0 2px 4px oklch(0.3 0.03 160 / 0.05), 0 24px 48px -20px oklch(0.3 0.05 160 / 0.25);
+  --radius: 0.25rem;
+  --background: #ffffff;
+  --foreground: #333333;
+  --card: #ffffff;
+  --card-foreground: #333333;
+  --primary: #35651e;
+  --primary-hover: #1f3b12;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eaf3e4;
+  --unal-green: #50992e;
+  --unal-lime: #94b43b;
+  --unal-lime-soft: #d7e8a8;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #333333;
+  --muted: #f0f0f0;
+  --muted-foreground: #666666;
+  --accent: #eef3d6;
+  --accent-foreground: #3a4410;
+  --highlight: #94b43b;
+  --warning: #c2410c;
+  --warning-foreground: #9a3412;
+  --institutional: #333333;
+  --institutional-foreground: #dddddd;
+  --destructive: #b42318;
+  --border: #dddddd;
+  --input: #aaaaaa;
+  --ring: #50992e;
+  --font-serif: "Ancizar Serif", Georgia, serif;
+  --font-sans: "Ancizar Sans", Tahoma, Geneva, sans-serif;
+  --gradient-soft: linear-gradient(#f7f7f7, #f7f7f7);
+  --gradient-overlay: linear-gradient(90deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.2) 60%, transparent 100%);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --shadow-lift: 0 4px 10px rgb(0 0 0 / 0.08), 0 16px 32px -16px rgb(0 0 0 / 0.2);
 }
 
 *,
@@ -142,9 +186,9 @@ textarea {
 }
 
 .eyebrow {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--primary);
 }
@@ -156,11 +200,11 @@ textarea {
   gap: 0.35rem;
   padding: 0.55rem 1rem;
   border: 1px solid transparent;
-  border-radius: 0.5rem;
+  border-radius: 0;
   background: transparent;
   color: inherit;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.9375rem;
+  font-weight: 700;
   line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
@@ -177,10 +221,6 @@ textarea {
   font-size: 1rem;
 }
 
-.btn-pill {
-  border-radius: 999px;
-}
-
 .btn-block {
   width: 100%;
 }
@@ -191,7 +231,7 @@ textarea {
 }
 
 .btn-primary:hover {
-  background: color-mix(in oklch, var(--primary) 88%, black);
+  background: var(--primary-hover);
 }
 
 .btn-secondary {
@@ -204,7 +244,7 @@ textarea {
 }
 
 .btn-outline {
-  border-color: var(--border);
+  border-color: var(--input);
 }
 
 .btn-outline:hover {
@@ -229,23 +269,29 @@ textarea {
   box-shadow: var(--shadow-lift);
 }
 
-.js .reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+.fade-up {
+  animation: fade-up 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.08;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.skeleton {
+  display: block;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ececec 0, #f7f7f7 10rem, #ececec 20rem) 0 0 / 50rem 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -25rem 0;
+  }
+  to {
+    background-position: 25rem 0;
+  }
 }

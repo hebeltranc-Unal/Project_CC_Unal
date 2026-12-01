@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Escudo from "./Escudo";
 
 export default function PieDePagina() {
   return (
@@ -7,9 +6,9 @@ export default function PieDePagina() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <div className="footer-brand-head">
-            <Escudo />
+            <span className="logo-mark">GEA</span>
             <div>
-              <p>GEA</p>
+              <p>Grupos de Estudio Autónomo</p>
               <p>Dirección Académica · Sede Bogotá</p>
             </div>
           </div>
@@ -85,15 +84,11 @@ export default function PieDePagina() {
 
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <p>© 2026 Universidad Nacional de Colombia. Todos los derechos reservados.</p>
-          <div className="footer-seals">
-            <a href="https://www.gov.co" target="_blank" rel="noreferrer">
-              GOV.CO
-            </a>
-            <a href="https://www.contaduria.gov.co" target="_blank" rel="noreferrer">
-              Contaduría General
-            </a>
-          </div>
+          <p className="footer-notice">
+            <strong>Ejercicio académico</strong>
+            Sitio no oficial: no pertenece ni está avalado por la Universidad Nacional de
+            Colombia.
+          </p>
         </div>
       </div>
     </footer>

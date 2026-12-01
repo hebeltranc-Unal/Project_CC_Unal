@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import ListaDesplegable from "../componentes/ListaDesplegable";
 import TarjetaSesion from "../componentes/TarjetaSesion";
 import { api } from "../servicios/api";
 import { formatearDia } from "../utilidades/fechas";
 
 export default function Sesiones() {
-  const [busqueda, setBusqueda] = useState("");
+  const [parametrosUrl] = useSearchParams();
+  const [busqueda, setBusqueda] = useState(parametrosUrl.get("busqueda") || "");
   const [area, setArea] = useState("");
   const [modalidad, setModalidad] = useState("");
   const [franja, setFranja] = useState("");
@@ -171,25 +174,25 @@ export default function Sesiones() {
             </button>
           </div>
 
-          <label className="filter-select">
-            <span className="sr-only">Filtrar por tutor</span>
-            <select value={tutorId} onChange={(evento) => setTutorId(evento.target.value)}>
-              <option value="">Todos los tutores</option>
-              {tutores.map((tutor) => (
-                <option value={tutor.id} key={tutor.id}>
-                  {tutor.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <ListaDesplegable
+            etiqueta="Filtrar por tutor"
+            valor={tutorId}
+            alCambiar={setTutorId}
+            opciones={[
+              { valor: "", texto: "Todos los tutores" },
+              ...tutores.map((tutor) => ({ valor: tutor.id, texto: tutor.name })),
+            ]}
+          />
 
-          <label className="filter-select">
-            <span className="sr-only">Ordenar la oferta</span>
-            <select value={orden} onChange={(evento) => setOrden(evento.target.value)}>
-              <option value="date">Ordenar: día y hora</option>
-              <option value="seats">Ordenar: cupos disponibles</option>
-            </select>
-          </label>
+          <ListaDesplegable
+            etiqueta="Ordenar la oferta"
+            valor={orden}
+            alCambiar={setOrden}
+            opciones={[
+              { valor: "date", texto: "Ordenar: día y hora" },
+              { valor: "seats", texto: "Ordenar: cupos disponibles" },
+            ]}
+          />
         </div>
 
         {cargando && <p className="estado-pagina">Cargando sesiones…</p>}

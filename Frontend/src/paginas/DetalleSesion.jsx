@@ -62,7 +62,7 @@ export default function DetalleSesion() {
       <div className="container page-pad">
         <h1 className="page-title">Sesión no encontrada</h1>
         <p className="page-lead">{error || "La sesión no está disponible."}</p>
-        <Link className="btn btn-primary btn-pill" to="/sesiones">
+        <Link className="btn btn-primary" to="/sesiones">
           Ver sesiones
         </Link>
       </div>
@@ -171,7 +171,7 @@ export default function DetalleSesion() {
 
             {!usuario && (
               <Link
-                className="btn btn-primary btn-lg btn-pill btn-block detail-book"
+                className="btn btn-primary btn-lg btn-block detail-book"
                 to="/login"
                 state={{ desde: `/sesiones/${sesion.id}` }}
               >
@@ -187,7 +187,7 @@ export default function DetalleSesion() {
 
             {esEstudiante && !reservada && (
               <button
-                className="btn btn-primary btn-lg btn-pill btn-block detail-book"
+                className="btn btn-primary btn-lg btn-block detail-book"
                 type="button"
                 disabled={disponibles <= 0}
                 onClick={() => {
